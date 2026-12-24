@@ -1,4 +1,4 @@
-# Cara dura
+# Sin escrúpulos
 
 Juego de fiesta en español sobre dilemas morales. De 3 a 10 personas, un solo celular.
 
@@ -6,7 +6,7 @@ En tu turno recibes una predicción secreta: sí, no o depende. Elige un dilema 
 
 Trae 362 dilemas en 12 temas y tres niveles: niños, familiar y adultos.
 
-**Jugar:** https://cara-dura.netlify.app
+**Jugar:** https://sin-escrupulos.netlify.app
 
 ## Usarlo
 
