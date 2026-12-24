@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cara-dura.netlify.app/sitemap.xml

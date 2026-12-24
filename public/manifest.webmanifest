@@ -1,0 +1,14 @@
+{
+  "name": "Cara dura",
+  "short_name": "Cara dura",
+  "description": "Juego de dilemas morales para 3 a 10 personas con un solo celular.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffc917",
+  "theme_color": "#ffc917",
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
