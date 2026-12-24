@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cara dura</title>
+<meta name="claude:search" content="Cara dura es un juego de fiesta en español sobre dilemas morales y escrúpulos, para 3 a 10 personas con un solo celular. Cada quien predice si otro jugador responderá sí, no o depende, y el grupo puede retar a quien crea que miente. Trae 362 dilemas en 12 temas y tres niveles: niños, familiar y adultos. Tiene fondo amarillo y caras ilustradas a las que les crece la nariz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffc917;--sun2:#ffb300;--ink:#231338;--ink2:#38215a;--card:#fff;--si:#1557d6;--no:#d42a1c;--dep:#a3197d;--big:"Lilita One",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-wrap:break-word;transition:background-color .25s}
+body.dark{background:var(--ink);color:#fff}
+#top{position:fixed;z-index:2;top:max(8px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+#app{min-height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:var(--big);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;outline:0}
+h1{font-size:clamp(32px,9vw,42px)}h2{font-size:22px}
+p{margin:0;text-wrap:pretty}
+.home h1{font-size:clamp(64px,20vw,96px);line-height:.88}
+.home>svg{display:block;width:calc(100% + 36px);margin:-16px -18px 0;flex:1 1 300px;min-height:260px;max-height:54vh}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;min-width:48px;border:0;border-radius:14px;cursor:pointer;touch-action:manipulation}
+button:active{translate:0 2px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--si);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--sun)}
+h1:focus-visible{outline:0}
+.go{position:sticky;bottom:0;margin-top:auto;display:grid;gap:8px;background:inherit;padding:12px 0 max(16px,env(safe-area-inset-bottom,0px))}
+#app,.go{background:var(--sun)}.dark #app,.dark .go{background:var(--ink)}
+.main{background:var(--ink);color:#fff;font-weight:800;font-size:19px;min-height:58px;padding:8px 16px}
+.dark .main{background:var(--sun);color:var(--ink)}
+.alt{background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar .alt{padding:0 4px}
+.score{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;margin:0;padding:0}
+.score li{display:flex;align-items:center;gap:2px;font-weight:800;opacity:.75}
+.score li.on{opacity:1}
+.score svg{width:38px;height:36px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
+.mid>svg{width:min(66vw,280px);height:auto}
+.q{background:var(--card);color:var(--ink);border-radius:20px;padding:22px 20px;font-size:22px;font-weight:700;line-height:1.3;box-shadow:0 7px 0 var(--sun2);width:100%;text-align:start}
+.q small{display:block;font-size:15px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.hand{display:grid;gap:10px}
+.hand button{background:var(--ink2);color:#fff;text-align:start;padding:14px 16px;line-height:1.35}
+.hand button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.who button{background:#fff;color:var(--ink);padding:8px 4px;font-weight:700;font-size:15px;line-height:1.2}
+.who svg{display:block;width:62px;height:57px;margin:auto}
+.dark .who button[aria-pressed]{background:var(--ink2);color:#fff}
+.who button[aria-pressed=false]{background:#ffffff8c}
+.who button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--ink)}
+.dark .who button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.want{display:flex;align-items:center;gap:14px}
+.tag{font-family:var(--big);font-size:30px;line-height:1;color:#fff;border-radius:14px;padding:16px 14px;text-align:center;flex:none;white-space:nowrap}
+.t0{background:var(--si)}.t1{background:var(--no)}.t2{background:var(--dep)}
+.ans{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.ans button{font-size:clamp(20px,6vw,26px);padding:18px 4px}
+.ask .go{gap:16px}
+.ans button[aria-pressed=true]{box-shadow:0 0 0 4px var(--sun),0 0 0 8px var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;text-align:center}
+.two div{display:grid;gap:8px;align-content:end;font-weight:700}
+.two .tag{font-size:clamp(24px,8vw,34px);padding:34px 4px}
+.clock{font-family:var(--big);font-size:120px;line-height:.9;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;align-items:center}
+.row svg{width:48px;height:44px;flex:none}
+.row input{flex:1;min-height:48px;border:0;border-radius:14px;padding:0 14px;background:#fff;font-weight:700}
+.x{background:none;font-size:26px;line-height:1}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:#fff;font-weight:700;padding:0 16px}
+.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.err{font-weight:800;color:#9c1408}
+section{display:grid;gap:10px}
+dialog{border:0;border-radius:22px;background:#fff;color:var(--ink);max-width:480px;width:calc(100% - 32px);padding:24px;max-height:86dvh;overflow:auto}
+dialog::backdrop{background:#231338cc}
+dialog ol{padding-inline-start:1.3em;margin:14px 0;display:grid;gap:10px}
+dialog .main{width:100%;background:var(--ink);color:#fff}dialog .alt{width:100%;margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+.flip{animation:flip .55s .15s cubic-bezier(.2,.9,.3,1.2) backwards}
+.in{animation:in .3s ease-out}
+}
+@keyframes flip{from{transform:perspective(600px) rotateY(180deg);opacity:0}}
+@keyframes in{from{transform:translateY(14px);opacity:0}}
+</style>
+</head>
+<body>
+<claude-header id="top"></claude-header>
+<main id="app"></main>
+<dialog id="rules" aria-labelledby="rt">
+<h2 id="rt">Cómo se juega</h2>
+<ol>
+<li>Todos empiezan con la misma cantidad de dilemas. <b>Gana quien se quede sin ninguno.</b></li>
+<li>En tu turno ves en secreto una predicción: sí, no o depende. Elige un dilema y a quien creas que va a responder justo eso.</li>
+<li>Esa persona responde en voz alta. Puede mentir para arruinarte el turno. Si dice «depende», tiene que explicar de qué.</li>
+<li>Si acertaste, te deshaces del dilema. Si no, lo cambias por otro.</li>
+<li>¿Alguien huele una mentira? Puede retar. Cada parte tiene 20 segundos para convencer al grupo y luego votan todos, incluidos los dos del reto.</li>
+<li>Quien gana la votación le pasa uno de sus dilemas a quien pierde. Si hay empate, no pasa nada.</li>
+<li>Con un solo dilema no puedes retar ni ser retado.</li>
+</ol>
+<form method="dialog"><button class="main">Entendido</button></form>
+<button class="alt" id="quit">Terminar esta partida</button>
+</dialog>
+<script type="text/plain" id="mazo">
+Para agregar un dilema, escribe una línea que empiece con "- " debajo de su tema (#) y su nivel (##).
+Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los de niños; Adultos suma los familiares.
+
+# Día a día
+## niños
+- Rompes un vaso y nadie te vio. ¿Lo cuentas?
+- Queda una sola galleta y tu hermano no ha comido ninguna. ¿Te la comes?
+- Te preguntan si ya te lavaste los dientes y no lo has hecho. ¿Dices que sí?
+- Encuentras una moneda en el piso de una tienda. ¿Se la das a quien atiende?
+- Te toca recoger tus juguetes. ¿Los escondes debajo de la cama?
+- Alguien se tropieza de forma muy graciosa. ¿Te ríes antes de ayudarle?
+- En la fila de los columpios nadie se dio cuenta de que te metiste. ¿Te quedas en ese lugar?
+- Te sirven una verdura que odias. ¿La escondes en la servilleta?
+- Tu mamá te da permiso de ver un capítulo y empieza otro solo. ¿Lo ves sin avisar?
+- Encuentras un juguete increíble en el parque y no hay nadie cerca. ¿Te lo llevas?
+- Ganaste un juego porque los demás contaron mal. ¿Lo dices?
+- Te piden bajar el volumen y estás en la mejor parte. ¿Haces como que no oíste?
+## familiar
+- El cajero del súper olvida cobrarte un artículo caro. Te das cuenta en la calle. ¿Regresas a pagarlo?
+- Tu vecino dejó su wifi sin contraseña. ¿Lo usas todo el mes sin decirle?
+- Vas en el autobús, agotado, y sube una persona mayor. Nadie se levanta. ¿Finges estar dormido?
+- Rompes un adorno en una tienda y nadie te vio. ¿Avisas al encargado?
+- Una persona se cuela en la fila porque te confundió con su amigo. ¿Le sigues el juego para entrar con ella?
+- Tu perro ensucia la banqueta, no traes bolsa y la calle está vacía. ¿Te vas como si nada?
+- Un desconocido lleva el pantalón roto por detrás. ¿Se lo dices?
+- Te llega por error un paquete de otra persona con algo que siempre quisiste. ¿Te lo quedas?
+- Puedes estacionarte en un lugar para personas con discapacidad «solo dos minutos». ¿Lo haces?
+- Te ponen de ejemplo por una buena acción que hizo otra persona. ¿Aclaras que no fuiste tú?
+- Sabes que hoy llegarás tarde porque te quedaste dormido. ¿Le echas la culpa al tráfico?
+- Terminas el papel de baño en casa ajena y no hay repuesto. ¿Sales sin decir nada?
+- Tu vecino practica trompeta y toca horrible, pero se ve feliz. ¿Le pides que pare?
+- En el elevador ves a alguien correr hacia la puerta y llevas prisa. ¿Finges que no lo viste?
+- Te dan el pedido de otra mesa y se ve mejor que el tuyo. ¿Te lo comes?
+- Alguien te saluda con mucho cariño y no recuerdas quién es. ¿Finges que sí?
+- Le pegas a una planta del vecino con el balón y se rompe. ¿La acomodas para que parezca entera?
+- Te prestaron un libro y le cayó café. ¿Lo devuelves sin mencionarlo?
+## adultos
+- Un policía te va a multar. ¿Inventas una emergencia familiar para librarte?
+- Un restaurante que amas tiene una cucaracha en el baño. ¿Lo cuentas en una reseña pública?
+- Escuchas a tus vecinos pelear a gritos cada noche. ¿Llamas a la policía?
+- Un testigo te confundió con un héroe y saldrás en las noticias. ¿Sigues con la historia?
+- Un amigo manejó con copas y rayó un coche estacionado. ¿Lo denuncias?
+- Tu dentista tiene un aliento terrible. ¿Se lo dices?
+- Una farmacia te vende sin receta lo que debería pedírtela. ¿Vuelves a comprar ahí?
+- Te citan para ser funcionario de casilla en elecciones. ¿Inventas un impedimento?
+
+# Dinero
+## niños
+- La persona de la tienda te da cambio de más. ¿Lo devuelves?
+- Encuentras un billete en el patio de la escuela. ¿Preguntas de quién es?
+- Tu abuelo te da dinero para repartir con tu hermana. ¿Le dices a ella cuánto era en total?
+- Vendes limonada y se te cayó una mosca en la jarra. ¿La sacas y sigues vendiendo?
+- Un amigo te cambia su juguete carísimo por uno barato tuyo. ¿Le dices que vale más?
+- Te dan dinero por ayudar en casa y otro hizo casi todo. ¿Lo compartes?
+- Juntaste dinero para un videojuego y tu amigo no tiene para el paseo. ¿Se lo prestas?
+- El ratón de los dientes te dejó dinero dos veces por el mismo diente. ¿Lo cuentas?
+- En un juego de mesa eres el banco y nadie te mira. ¿Tomas un billete extra?
+## familiar
+- El cajero automático te da el doble de lo que pediste y tu saldo no cambia. ¿Devuelves la diferencia?
+- Te encuentras una cartera con mucho efectivo y una identificación. ¿La devuelves con todo el dinero?
+- Vendes tu coche y el comprador no nota una falla grave. ¿Se la dices antes de cobrar?
+- Dividen la cuenta en partes iguales, pero tú pediste lo más caro. ¿Propones pagar más?
+- Un amigo olvidó que te prestó dinero hace un año. ¿Se lo recuerdas tú?
+- Ganas la lotería con un boleto que compraste con dinero de un amigo. ¿Le das la mitad?
+- Un turista te ofrece por un objeto diez veces lo que vale. ¿Se lo vendes sin decir nada?
+- Un artista callejero te hace reír diez minutos. ¿Te vas sin dejarle nada?
+- Te dan un millón, pero un desconocido pierde su empleo. ¿Tomas el dinero?
+- Compras ropa para una fiesta. ¿La usas con la etiqueta escondida y la devuelves al día siguiente?
+- Haces una colecta para un regalo y sobra dinero. ¿Te quedas el cambio sin avisar?
+- La entrada para menores cuesta la mitad y tu hijo cumplió años ayer. ¿Dices que aún no los cumple?
+- Encuentras en un mueble usado un sobre con dinero. ¿Buscas al dueño anterior?
+- Una tienda publicó por error una pantalla a precio de una almohada. ¿Compras diez?
+- Te piden cooperar para el regalo de alguien que te cae mal. ¿Dices que no traes dinero?
+- Tu banco cobra de menos cada mes por un error. ¿Lo reportas?
+- Heredas una casa y tu primo la necesita más que tú. ¿Se la cedes?
+## adultos
+- Te ofrecen el doble de tu sueldo en una empresa que contamina un río. ¿Aceptas?
+- Tu seguro pagaría más si exageras un poco los daños. ¿Los exageras?
+- Pagarías menos impuestos si omites un ingreso que nadie puede rastrear. ¿Lo omites?
+- Te ofrecen facturas falsas para ahorrarte una fortuna. ¿Las usas?
+- Un pariente rico y enfermo te cae mal. ¿Lo visitas más seguido por la herencia?
+- Tu pareja no sabe que tienes una cuenta de ahorros aparte. ¿Se lo dices?
+- Te enteras antes que nadie de que unas acciones van a subir. ¿Las compras?
+- Tu inquilino perdió el trabajo y te debe dos meses. ¿Le pides que se vaya?
+- Te pagan por hablar bien de un producto que no sirve. ¿Lo recomiendas?
+- Un amigo te pide ser su aval y sabes que es un desastre con el dinero. ¿Firmas?
+
+# Amor
+## niños
+- A tu mejor amigo le gusta alguien y te pidió guardar el secreto. ¿Se lo cuentas a otro amigo?
+- Alguien te da una carta de amistad muy cursi delante de todos. ¿Le das las gracias en voz alta?
+- Dos amigos quieren sentarse contigo y solo hay un lugar. ¿Eliges tú en vez de echarlo a la suerte?
+- Un amigo te pregunta si su dibujo es bonito y no te gusta. ¿Le dices la verdad?
+- Se burlan de un niño porque lleva una flor para alguien. ¿Lo defiendes?
+## familiar
+- La persona que le gusta a tu mejor amigo te invita a salir. ¿Aceptas?
+- Tu pareja te pregunta si su nuevo corte se ve bien. Es un desastre. ¿Le dices la verdad?
+- Vas a una cita a ciegas y desde lejos no te atrae. ¿Te vas sin saludar?
+- Tu pareja recibe la oferta de su vida en otro país. ¿Dejas tu trabajo para acompañarla?
+- Te regalan algo que detestas en su aniversario. ¿Finges que te encanta?
+- ¿Revisarías las redes de una persona durante horas antes de la primera cita y fingirías no saber nada?
+- Tu pareja te pide borrar todas las fotos con tu ex. ¿Las borras de verdad?
+- Te enamoras de alguien que está por casarse. ¿Se lo dices antes de la boda?
+- Olvidaste el aniversario y tu pareja cree que preparas una sorpresa. ¿Le sigues la corriente?
+- Tu pareja canta en el coche y desafina muchísimo. ¿Le subes al radio?
+- Tu cita habla mal al mesero, pero todo lo demás es perfecto. ¿Hay segunda cita?
+- La comida de tu suegra es incomible. ¿Se lo dices a tu pareja?
+- Tu pareja quiere ponerle a su hijo un nombre espantoso. ¿Se lo permites?
+- Vieron juntos una serie y tú ya adelantaste tres capítulos. ¿Lo confiesas?
+## adultos
+- Tu pareja deja el celular abierto en la mesa y llega un mensaje con corazones. ¿Lo lees?
+- Tu ex te escribe «te extraño» y tienes pareja. ¿Se lo cuentas a tu pareja?
+- Descubres que la pareja de tu amiga la engaña. ¿Se lo cuentas a ella?
+- Un beso de una noche, en otra ciudad, que nadie sabrá jamás. ¿Se lo confiesas a tu pareja?
+- ¿Seguirías con alguien a quien ya no amas solo hasta que pase una fecha importante?
+- Tu pareja gana mucho menos que tú. ¿Le ocultas cuánto ganas en realidad?
+- Dices el nombre de tu ex por accidente. ¿Finges que hablabas de otra persona?
+- Conoces a alguien increíble una semana antes de tu boda. ¿Le das tu número?
+- Tu pareja te pide abrir la relación y tú no quieres. ¿Aceptas para no perderla?
+- Terminaste con alguien por mensaje después de dos años. ¿Lo volverías a hacer así?
+- Tu mejor amigo sale con tu ex y te pide tu bendición. ¿Se la das?
+- Una prueba dice que el hijo de tu hermano no es suyo. ¿Se lo dices?
+- Tu pareja te propone matrimonio en público y tienes dudas. ¿Dices que sí?
+
+# Trabajo
+## niños
+- Te toca limpiar el salón y tu compañero hace tu parte por error. ¿Se lo dices?
+- Ayudas a lavar el coche y descubres un rayón que hiciste tú. ¿Lo confiesas?
+- Prometiste cuidar las plantas de tu vecina y olvidaste regarlas. ¿Se lo dices?
+- Te pagan por pasear a un perro una hora y lo paseas media. ¿Avisas?
+## familiar
+- Tu jefe te felicita por una idea que fue de un compañero. ¿Lo corriges ahí mismo?
+- Quieres un día libre y no te quedan vacaciones. ¿Finges estar enfermo?
+- Ves por accidente la lista de sueldos y ganas menos que todos. ¿Dices que la viste?
+- En una entrevista te preguntan por un idioma que apenas entiendes. ¿Dices que lo hablas bien?
+- Te ascienden al puesto que tu mejor amigo de la oficina lleva años esperando. ¿Lo aceptas?
+- Sabes que van a despedir a un compañero que acaba de comprar casa. ¿Se lo adviertes?
+- Cometes un error caro y culpan al sistema. ¿Confiesas que fuiste tú?
+- Una inteligencia artificial hizo todo tu informe. ¿Lo presentas como tuyo?
+- Debes elegir entre contratar a tu primo o a alguien un poco mejor. ¿Contratas a tu primo?
+- Trabajas desde casa y terminas a mediodía. ¿Avisas que ya puedes tomar más tareas?
+- Alguien se roba tu almuerzo del refrigerador de la oficina. ¿Le pones muchísimo picante al siguiente?
+- En una videollamada aburrida puedes apagar la cámara y ver una serie. ¿Lo haces?
+- Tu compañero tiene comida en los dientes y va a presentar ante todos. ¿Se lo dices?
+- Rompes la cafetera de la oficina antes de que llegue nadie. ¿Dejas una nota con tu nombre?
+- Te preguntan en tu último día qué piensas de tu jefe. ¿Dices la verdad?
+## adultos
+- Un compañero querido roba material de la oficina. ¿Lo reportas?
+- Envías por error un chisme sobre tu jefe al grupo del trabajo. ¿Dices que te hackearon?
+- Un cliente te ofrece un regalo carísimo a escondidas. ¿Lo aceptas?
+- Tu empresa le miente a sus clientes en algo menor. ¿Lo denuncias públicamente?
+- La competencia te ofrece un puestazo si llevas la lista de clientes. ¿La llevas?
+- Dos compañeros casados, no entre sí, se besan en el estacionamiento. ¿Se lo cuentas a alguien?
+- Tienes que despedir a una de dos personas: la amable o la eficiente. ¿Se va la amable?
+- Un candidato es perfecto, pero viste fotos suyas muy vergonzosas en internet. ¿Lo contratas?
+- Tu jefe te coquetea y hay un ascenso en juego. ¿Le sigues la corriente?
+- Pusiste en tu currículum un título que no terminaste y nadie lo revisó. ¿Lo corriges?
+
+# Familia y amigos
+## niños
+- Tu hermano hizo una travesura y te preguntan quién fue. ¿Dices que fue él?
+- Te regalan un suéter que no te gusta. ¿Dices que te encanta?
+- Tu amigo pierde siempre y se pone triste. ¿Lo dejas ganar?
+- Prometiste jugar con un amigo y te invitan a algo mejor. ¿Cancelas?
+- Tu abuela te sirve más sopa y ya no puedes. ¿Se la das al perro a escondidas?
+- Un amigo te confiesa que todavía duerme con peluche. ¿Lo cuentas de broma?
+- Haces una fiesta y tu mamá te pide invitar a alguien que te cae mal. ¿Lo invitas?
+- Tu hermana pequeña cree en los unicornios. ¿Le dices que no existen?
+- Encuentras el escondite de los regalos antes de tu cumpleaños. ¿Miras cuáles son?
+- Le rompes un juguete a tu primo y él cree que ya estaba roto. ¿Le dices la verdad?
+- Un niño nuevo está solo en la fiesta y tú te diviertes con tus amigos. ¿Lo invitas a jugar?
+## familiar
+- Tu mejor amigo canta fatal y va a audicionar en televisión. ¿Le dices la verdad?
+- Rompes algo valioso en casa de un amigo y culpan a su gato. ¿Dejas que regañen al gato?
+- Tu hermano te pide mentirles a tus papás para cubrirlo. ¿Mientes por él?
+- Encuentras el diario de un familiar abierto en la cama. ¿Lees una página?
+- Un amigo te pide dinero y sabes que no lo va a devolver. ¿Se lo prestas?
+- Te invitan a dos bodas el mismo día y prefieres la segunda, pero ya confirmaste la primera. ¿Cancelas?
+- Tu abuela te heredó un anillo que odias. ¿Lo vendes?
+- Tus amigos critican a alguien del grupo que no está presente. ¿Lo defiendes?
+- Recibes un regalo feo. ¿Se lo regalas a otra persona que no conoce a quien te lo dio?
+- Tu amigo cocinó seis horas y sabe horrible. ¿Pides repetir para no herirlo?
+- ¿Dirías que tienes otro plan para no ir a la fiesta infantil del hijo de un amigo?
+- Un amigo te cuenta un secreto jugosísimo. ¿Se lo cuentas a alguien de tu familia?
+- El bebé de tu prima te parece feo y ella te pregunta. ¿Mientes?
+- Una visita no se va y tú ya quieres dormir. ¿Le pides que se vaya?
+- Tu primo cuenta como suya una anécdota que te pasó a ti. ¿Lo corriges frente a todos?
+- En una foto grupal tú sales perfecto y los demás fatal. ¿La publicas?
+- Te toca cuidar a tus sobrinos y se comen todo el pastel. ¿Dices que fuiste tú?
+## adultos
+- Ves al hijo adolescente de un amigo fumando a escondidas. ¿Se lo dices a tu amigo?
+- Tu mejor amigo comete un delito menor y la policía te interroga. ¿Lo proteges?
+- Tu hermana se va a casar con alguien que no soportas. ¿Se lo dices antes de la boda?
+- Tu amigo te pide que confirmes su coartada ante su pareja. ¿Lo haces?
+- Tus papás ya no pueden vivir solos. ¿Les propones un asilo antes que tu casa?
+- Tu mejor amigo te confiesa que está enamorado de ti. ¿Le cuentas a tu pareja?
+- Descubres que tienes un medio hermano y tu papá te pide callar. ¿Callas?
+- Un amigo recién divorciado te pide vivir contigo «unas semanas». ¿Le dices que no?
+- Te piden ser padrino y sabes que solo es por tu dinero. ¿Aceptas?
+
+# Escuela
+## niños
+- Ves las respuestas del examen en el escritorio de la maestra. ¿Las miras?
+- Un amigo te pide copiar tu tarea antes de entrar. ¿Se la prestas?
+- No hiciste la tarea. ¿Dices que se te olvidó en casa?
+- La maestra te califica bien una respuesta que estaba mal. ¿Le avisas?
+- Todos se ríen del compañero que se equivocó al leer. ¿Te ríes también?
+- Eliges equipo y tu mejor amigo juega muy mal. ¿Lo escoges primero?
+- Un compañero olvidó su lonche. ¿Le das la mitad del tuyo?
+- Encuentras el lápiz favorito de alguien que te cae mal. ¿Se lo devuelves?
+- La maestra pregunta quién estaba platicando y eras tú. ¿Levantas la mano?
+- Castigan a todo el salón por algo que hizo tu amigo. ¿Dices quién fue?
+- Tu equipo ganó, pero tú sabes que hiciste trampa. ¿Lo confiesas?
+- Nadie quiere sentarse con el compañero nuevo. ¿Te sientas con él?
+- Te enfermaste ayer y hoy ya estás bien, pero hay examen. ¿Dices que sigues mal?
+- Tu compañero hizo todo el trabajo en equipo. ¿Le dices a la maestra que él lo hizo?
+## familiar
+- Un trabajo en equipo lo hiciste tú solo. ¿Dejas que los demás pongan su nombre?
+- Encuentras en internet el examen de mañana. ¿Lo estudias?
+- El profesor olvida recoger la tarea que nadie hizo, salvo tú. ¿Se lo recuerdas?
+- Tu hijo gana la feria de ciencias con un proyecto que hiciste tú. ¿Lo dejas celebrar?
+- Tu mejor amigo copia en el examen final. ¿Te quedas callado aunque te pregunten?
+- Una inteligencia artificial te escribe el ensayo en un minuto. ¿Lo entregas?
+- Te califican de más por un error al sumar. ¿Lo dices aunque repruebes?
+- Te preguntan si leíste el libro y solo viste la película. ¿Dices que lo leíste?
+- El maestro más odiado te pide una evaluación anónima. ¿Le pones cero en todo?
+- Te dan una beca y sabes que tu amigo la necesitaba más. ¿Renuncias a ella?
+## adultos
+- Alguien te ofrece comprar la tesis ya hecha. ¿La compras?
+- Puedes inscribir a tu hijo en una gran escuela con un domicilio falso. ¿Lo haces?
+- Un maestro pide un «apoyo económico» para aprobarte. ¿Le pagas?
+- El hijo de tu jefe reprobó tu materia por un punto. ¿Se lo regalas?
+
+# Internet y celular
+## niños
+- Un amigo dejó abierta su cuenta del juego. ¿Usas sus monedas?
+- Te preguntan cuánto tiempo llevas en la tableta y es muchísimo. ¿Dices menos?
+- Descubres un truco para ganar siempre en un juego en línea. ¿Lo usas?
+- Te mandan una foto chistosa de un compañero que le daría pena. ¿La compartes?
+- Una página pide que tengas más edad. ¿Pones otra fecha de nacimiento?
+- Tu papá te presta el celular para una llamada. ¿Aprovechas para jugar?
+- En un juego en línea molestan a un jugador nuevo. ¿Lo defiendes?
+- Sabes la contraseña de la tableta de tu hermano. ¿Se lo dices?
+- Prometiste apagar el juego en cinco minutos y vas ganando. ¿Lo apagas?
+## familiar
+- Encuentras un celular desbloqueado en una banca. ¿Miras las fotos antes de buscar a su dueño?
+- Tu amigo te etiqueta en una foto donde sales horrible. ¿Le pides que la borre?
+- Alguien comparte una noticia falsa en el grupo familiar. ¿Lo corriges ahí mismo?
+- Sigues usando la cuenta de streaming de alguien que ya no te habla. ¿La dejas de usar?
+- Leíste un mensaje y no quieres contestar. ¿Dices que no lo habías visto?
+- Una aplicación borra de tus fotos a quien quieras. ¿Borras a tu ex de las fotos familiares?
+- Un desconocido te transfiere dinero por error y te escribe. ¿Se lo devuelves de inmediato?
+- Tienes un filtro que te quita diez años. ¿Lo usas en tu foto de perfil sin decirlo?
+- Hay un grupo sin ti para hablar de tu fiesta sorpresa. ¿Finges que no lo viste?
+- Tu sobrino quiere ser famoso en internet y sus videos son malos. ¿Le dices que se dedique a otra cosa?
+- Puedes comprar diez mil seguidores muy baratos. ¿Los compras?
+- Alguien te cae mal, pero sus publicaciones son divertidísimas. ¿Le das «me gusta»?
+## adultos
+- Puedes ver en secreto dónde está tu pareja a toda hora. ¿Activas la ubicación?
+- Creas un perfil falso para saber si tu pareja coquetea en línea. ¿Le escribes?
+- Tu ex dejó su correo abierto en tu computadora. ¿Lees algo?
+- Recibes una captura íntima de alguien que conoces. ¿Le avisas que anda circulando?
+- Tienes capturas que hundirían a alguien que te hizo daño. ¿Las publicas?
+- Encuentras a la pareja de tu amigo en una aplicación de citas. ¿Le mandas captura?
+- Un comentario tuyo de hace diez años es muy ofensivo. ¿Lo borras y no dices nada?
+
+# Viajes y comida
+## niños
+- Quieres la ventana del avión y tu hermano también. ¿Dices que te mareas para ganarla?
+- Te comiste el chocolate que era para tu abuela. ¿Lo confiesas?
+- Pruebas la comida de un amigo y sabe raro. ¿Le dices que está rica?
+- Hay un letrero de «no tocar» en el museo y nadie mira. ¿Tocas?
+- Se te cae el helado y tu primo tiene el suyo entero. ¿Le pides la mitad?
+- Se cae una papa frita al piso y nadie te vio. ¿Te la comes?
+- En la piñata tomaste muchos más dulces que los demás. ¿Los repartes?
+- Te dejaron cuidar el pastel. ¿Le pasas el dedo al betún?
+- Prometiste no comer dulces antes de cenar. ¿Te comes uno chiquito?
+## familiar
+- En el avión te ofrecen cambiar tu buen asiento para que una familia viaje junta. ¿Aceptas?
+- El buffet dice «no llevar comida». ¿Guardas un pan en la bolsa?
+- El hotel tiene toallas buenísimas. ¿Te llevas una?
+- Un turista te pide indicaciones y no estás seguro. ¿Se las das de todos modos?
+- Encuentras un cabello en tu comida, pero el mesero es encantador. ¿Reclamas?
+- Rompiste el recuerdo que le traías a un amigo. ¿Le compras otro en tu ciudad y dices que es de allá?
+- Tu compañero de viaje ronca muchísimo. ¿Pagas otro cuarto sin explicarle por qué?
+- El taxista se equivoca y te cobra la mitad. ¿Le dices?
+- Un amigo vegetariano elogia tu sopa y recuerdas que lleva caldo de pollo. ¿Se lo dices?
+- Llegas a un mirador con letrero de «prohibido el paso» y la vista es increíble. ¿Pasas?
+- Tu receta «secreta de la abuela» viene en la caja del paquete. ¿Lo admites?
+- Queda la última rebanada y nadie se atreve. ¿La tomas sin preguntar?
+- El vuelo está sobrevendido y ofrecen dinero por quedarte. Tu amigo sí tiene que volar. ¿Te quedas?
+## adultos
+- En la aduana te preguntan si declaras algo y traes de más. ¿Dices que no?
+- Vas de viaje de trabajo y puedes cargar una cena romántica a la empresa. ¿Lo haces?
+- Rayas el coche rentado y el encargado no lo nota. ¿Lo dices?
+- Un amigo no toma y te pide un trago «sin alcohol». Ya te equivocaste al servirlo. ¿Se lo dices?
+- Te encuentras en la playa a tu jefe, que está «enfermo». ¿Lo saludas?
+- Tu viaje soñado coincide con el funeral de un tío lejano. ¿Viajas?
+
+# ¿Y si…?
+## niños
+- Puedes ser invisible por un día. ¿Entras a escuchar qué dicen de ti?
+- Un genio te da un solo deseo. ¿Lo usas para alguien más?
+- Tienes un botón que hace tu tarea, pero le sale el doble a tu hermano. ¿Lo aprietas?
+- Encuentras un huevo de dinosaurio vivo. ¿Lo escondes en tu cuarto?
+- Puedes leer la mente de tus amigos. ¿Se lo cuentas?
+- Un robot hace todos tus quehaceres. ¿Dices que los hiciste tú?
+- Un mago puede convertir en rana por una hora a quien tú digas. ¿Eliges a alguien?
+- Puedes volar, pero solo si nunca lo cuentas. ¿Guardarías el secreto para siempre?
+- Un extraterrestre amable se esconde en tu clóset. ¿Les avisas a tus papás?
+- Puedes detener el tiempo. ¿Lo usas para comer postre sin que nadie se entere?
+- Eres rey por un día. ¿Prohíbes las escuelas?
+## familiar
+- Puedes saber la fecha de tu muerte. ¿La miras?
+- Una pastilla te hace olvidar tu peor recuerdo, con todo lo que aprendiste. ¿La tomas?
+- Puedes ir al pasado y cambiar una decisión, pero quizá no conozcas a tus amigos. ¿Vas?
+- Te ofrecen ser inmortal, pero solo a ti. ¿Aceptas?
+- Una máquina dice siempre la verdad sobre lo que otros piensan de ti. ¿La enciendes?
+- Puedes salvar una pintura única o a un gato desconocido de un incendio. ¿Salvas al gato?
+- Te dan una fortuna por no volver a usar internet jamás. ¿Aceptas?
+- Tu clon puede ir a trabajar por ti, pero también siente cansancio. ¿Lo mandas?
+- Puedes hablar cinco minutos con alguien que ya murió, pero olvidarás su voz después. ¿Lo haces?
+- Serás famoso mundialmente por algo ridículo. ¿Aceptas la fama?
+- Queda un lugar en la nave que escapa del planeta. ¿Se lo dejas a un desconocido más joven?
+- Un botón acaba con todos los mosquitos, sin saber qué pasará después. ¿Lo aprietas?
+- Puedes conocer el futuro de tus hijos, pero no cambiarlo. ¿Lo miras?
+- Te vuelves invisible una hora dentro de un banco. ¿Sales con las manos vacías?
+## adultos
+- Un botón te da diez millones y borra un año de tu memoria al azar. ¿Lo aprietas?
+- Puedes saber con cuántas mentiras te conquistó tu pareja. ¿Preguntas el número?
+- Todos tus mensajes privados se harán públicos si no pagas todos tus ahorros. ¿Pagas?
+- Puedes hacer que tu ex sea feliz o que te extrañe. ¿Eliges que te extrañe?
+- Un trato te da éxito, pero fracasa tu peor enemigo y también tu mejor amigo. ¿Firmas?
+- Puedes vivir la vida de otra persona, pero ella vivirá la tuya. ¿Cambias?
+- Un suero obliga a tu familia a decir la verdad en la cena. ¿Lo sirves?
+
+# Animales y planeta
+## niños
+- Encuentras un perrito con collar y ya te encariñaste. ¿Buscas a su dueño?
+- Hay una araña en tu cuarto. ¿La sacas con cuidado en vez de aplastarla?
+- Tu gato rompió un florero y nadie lo vio. ¿Lo acusas?
+- Traes una envoltura y no hay basurero. ¿La guardas hasta llegar a casa?
+- Un pajarito cayó de su nido. ¿Pides ayuda aunque llegues tarde a jugar?
+- Te toca sacar a pasear al perro y llueve. ¿Dices que ya salió?
+- En el zoológico dice «no dar comida» y el mono te mira. ¿Le das un poco?
+- Dejas la llave abierta mientras juegas con el agua. ¿La cierras aunque sea divertido?
+- Tu amigo le jala la cola a un gato. ¿Le pides que pare aunque se enoje?
+- Se murió el pez de tu hermanita. ¿Le compras otro igual sin decirle?
+## familiar
+- Se muere la mascota de tu vecino mientras la cuidabas. ¿Le compras una igual y callas?
+- Tu perro se comió la tarea de tu hijo, de verdad. ¿Lo escribes en una nota al maestro?
+- Reciclar te toma diez minutos más cada día y nadie revisa. ¿Lo haces siempre?
+- Tu gato claramente prefiere a tu vecino, que lo cuida mejor. ¿Se lo das?
+- Ves a alguien tirar basura desde su coche. ¿Se lo reclamas?
+- Puedes bañarte media hora con agua caliente después de un mal día. ¿Lo haces aunque haya escasez?
+- Un amigo quiere regalar un cachorro a alguien que no lo pidió. ¿Lo detienes?
+- Un perro callejero te sigue hasta tu casa. ¿Lo dejas entrar?
+- Tu árbol le tapa la vista al vecino. ¿Lo cortas si te lo pide?
+- Ves un cocodrilo precioso convertido en bolso de oferta. ¿Lo compras?
+- El perro de tu amigo es insoportable y te lo encargan una semana. ¿Inventas una alergia?
+## adultos
+- Tu trabajo depende de una fábrica que daña una selva. ¿Firmas para cerrarla?
+- La cirugía de tu mascota cuesta todos tus ahorros. ¿La pagas?
+- Tu pareja es alérgica a tu gato de diez años. ¿Le buscas otro hogar al gato?
+- Atropellas a un animal de noche en una carretera sola. ¿Te detienes?
+- Un producto que amas se prueba en animales. ¿Lo sigues comprando?
+
+# Fiesta
+## niños
+- En tu cumpleaños te dan dos regalos iguales. ¿Lo dices frente a todos?
+- Es la última ronda de las sillas y empujaste sin querer. ¿Lo admites?
+- La bolsita de dulces de tu amigo trae más que la tuya. ¿La cambias sin que se note?
+- Un niño se hizo pipí en la fiesta y nadie se dio cuenta. ¿Le avisas en secreto?
+- En las escondidas puedes ver por entre los dedos. ¿Haces trampa?
+- Te piden cantar en la fiesta y te da pena. ¿Dices que te duele la garganta?
+- Le tocó a otra persona el pedazo de pastel con la flor. ¿Le pides que te lo cambie?
+## familiar
+- Llegas a una fiesta con el mismo atuendo que el festejado. ¿Te quedas?
+- Olvidaste el regalo y hay uno sin tarjeta en la mesa. ¿Dices que es tuyo?
+- Derramas salsa en el sofá blanco del anfitrión. ¿Volteas el cojín y callas?
+- Te aburres en una boda. ¿Te vas sin despedirte?
+- En el karaoke alguien elige tu canción. ¿La cantas otra vez después?
+- En el intercambio te tocó alguien que te cae mal. ¿Le compras lo más barato?
+- Puedes entrar sin boleto al concierto de tu vida. ¿Entras?
+- Ves una boda elegante en el hotel y tienes hambre. ¿Te cuelas al banquete?
+- Llevaste un vino barato a la cena y alguien lo elogia por caro. ¿Lo aclaras?
+- Tu amigo baila muy mal y lo están grabando. ¿Le avisas?
+- Rompiste la piñata antes de tiempo mientras la colgabas. ¿Le echas la culpa al viento?
+## adultos
+- Tomaste solo dos copas y tu casa está cerca. ¿Manejas?
+- Tu amigo, con copas, quiere escribirle a su ex. ¿Le quitas el celular?
+- Despiertas en casa de un desconocido y no recuerdas su nombre. ¿Se lo preguntas?
+- En una despedida de soltero alguien se pasa de la raya. ¿Se lo cuentas a su pareja?
+- Tu jefe hizo el ridículo en la fiesta de la empresa y tienes video. ¿Lo compartes?
+- Prometiste ser el conductor designado y la fiesta se puso buenísima. ¿Bebes y pides un taxi para todos?
+- Alguien muy atractivo te invita una copa y tienes pareja. ¿La aceptas?
+- Vomitaste en el baño del anfitrión. ¿Se lo confiesas?
+- La cuenta del bar no incluye tres rondas. ¿Avisas?
+- Tu amiga se va con alguien que te da mala espina. ¿Los detienes?
+
+# Picante
+## adultos
+- Te preguntan con cuántas personas has estado. ¿Dices el número real?
+- Alguien que besa pésimo te pregunta qué tal. ¿Le dices la verdad?
+- Tu cita es muy atractiva y muy aburrida. ¿La invitas a tu casa?
+- Encuentras un juguete íntimo en el cuarto de un amigo. ¿Haces un comentario?
+- ¿Saldrías con el ex de tu hermano o hermana?
+- ¿Saldrías con alguien veinte años mayor que tú?
+- Tu ex te propone una última noche y ninguno tiene pareja. ¿Vas?
+- Un amigo te propone ser «amigos con derechos». ¿Aceptas?
+- Escuchas a tus vecinos en plena pasión cada noche. ¿Les dejas una nota?
+- Tu pareja te pregunta si alguna vez fingiste con ella. ¿Dices la verdad si es sí?
+- Tu pareja te pregunta si su mejor amigo te parece atractivo, y sí. ¿Lo admites?
+- Mandas un mensaje subido de tono a la persona equivocada. ¿Dices que era una broma?
+- Te gusta alguien de tu trabajo y las reglas lo prohíben. ¿Lo intentas?
+- Sueñas con otra persona. ¿Se lo cuentas a tu pareja?
+- Tu pareja quiere probar algo que te da mucha pena. ¿Le dices que sí?
+- Tu cita resulta ser prima lejana tuya. ¿Hay beso de despedida?
+- Conservas fotos atrevidas de un ex. ¿Las borras hoy mismo?
+- ¿Tendrías una cita con tu pareja actual si solo vieras su foto de perfil?
+- Te invitan a una playa nudista con tus amigos. ¿Vas?
+- El mejor beso de tu vida no fue con tu pareja y te lo pregunta. ¿Mientes?
+</script>
+<script>
+{
+// ---------- Deck: read from the #mazo block above. ----------
+const LEVELS=['Niños','Familiar','Adultos'],MIX=[[0],[0,1],[1,2]]; // MIX: card levels each game level uses
+const PACKS=[],Q=[],MAZO=document.getElementById('mazo').textContent;
+{
+  let l=-1;
+  for(const line of MAZO.split('\n')){
+    const [,mark,t]=line.match(/^(##?|-)\s+(.+?)\s*$/)||[];
+    if(mark==='#')PACKS.push(t);
+    else if(mark==='##')l=LEVELS.findIndex(x=>x.toLowerCase()===t.toLowerCase());
+    else if(mark==='-')Q.push({t,p:PACKS.length-1,l});
+  }
+}
+for(let i=0;i<3;i++)Q.push({t:'Comodín: inventa tu propio dilema y dilo en voz alta.',p:-1});
+const SAY=['Sí','No','Depende'];
+
+// ---------- Rules. No DOM in here. ----------
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const take=g=>{if(!g.deck.length){g.deck=shuffle(g.used);g.used=[]}return g.deck.pop()};
+const pool=(packs,level)=>Q.map((q,i)=>i).filter(i=>Q[i].p<0||packs.includes(Q[i].p)&&MIX[level].includes(Q[i].l));
+const themes=level=>PACKS.map((t,i)=>i).filter(i=>pool([i],level).length>3);
+const enough=(n,goal,packs,level)=>pool(packs,level).length>=n*goal+5;
+function deal(names,goal,packs,level,seen=[]){
+  // Cards already seen in earlier games go to the bottom; take() pops from the end.
+  const deck=shuffle(pool(packs,level)).sort((a,b)=>seen.includes(b)-seen.includes(a));
+  const g={deck,used:[],turn:rnd(names.length),p:names.map(name=>({name,hand:[],hits:0,lies:0}))};
+  for(let k=0;k<goal;k++)g.p.forEach(p=>p.hand.push(take(g)));
+  return begin(g);
+}
+function begin(g){Object.assign(g,{want:rnd(3),q:null,to:null,ans:null,by:null,liars:[],hit:null,out:null});return g}
+function reveal(g){
+  const me=g.p[g.turn];g.hit=g.ans===g.want;
+  me.hand=me.hand.filter(c=>c!==g.q);
+  if(g.hit)me.hits++;else me.hand.push(take(g));
+  g.used.push(g.q);
+}
+const rivals=g=>g.p[g.to].hand.length<2?[]:g.p.map((p,i)=>i).filter(i=>i!==g.to&&g.p[i].hand.length>1);
+function settle(g,lied){ // lied: true, false or null for a tie
+  g.out=lied;if(lied===null)return;
+  const [w,l]=lied?[g.by,g.to]:[g.to,g.by];
+  // ponytail: a random dilemma changes hands; let the winner choose if players miss it.
+  g.p[l].hand.push(...g.p[w].hand.splice(rnd(g.p[w].hand.length),1));
+  if(lied)g.p[g.to].lies++;
+}
+const count=g=>{const n=g.liars.length,m=g.p.length-n;return n===m?null:n>m};
+const advance=g=>{g.turn=(g.turn+1)%g.p.length;return begin(g)};
+
+// ---------- Faces ----------
+const HEAD=['M14 52C14 22 30 12 50 12S86 22 86 52 72 100 50 100 14 82 14 52Z','M18 20Q50 8 82 20L88 78Q70 100 50 100T12 78Z','M50 10C74 10 80 30 84 52S94 100 50 100 12 74 16 52 26 10 50 10Z','M24 16H76Q88 16 88 28V80Q88 98 70 98H30Q12 98 12 80V28Q12 16 24 16Z','M50 10L84 30Q90 40 86 52L74 90Q70 100 60 100H40Q30 100 26 90L14 52Q10 40 16 30Z'];
+const HAIR=['M12 46C12 18 30 6 50 6S88 18 88 46Q68 26 50 31T12 46Z','M14 40Q18 14 40 12A13 13 0 1 1 60 12Q82 14 86 40 68 24 50 26T14 40Z','M4 28H96V36H4ZM26 30Q24 1 50 1T74 30Z','M38 28L33 5 45 12 50 0 57 12 67 5 62 28Q50 22 38 28Z','M13 36Q13 5 50 5T87 36V42H13Z','M12 40A13 13 0 0 1 20 20 13 13 0 0 1 38 9 14 14 0 0 1 62 9 13 13 0 0 1 80 20 13 13 0 0 1 88 40Q50 22 12 40Z','M12 50Q8 6 58 7 92 10 87 42 70 20 48 25 24 30 12 50Z','M12 62Q2 46 13 34ZM88 62Q98 46 87 34Z','M22 26V3L37 13 50 1 63 13 78 3V26Q50 18 22 26Z','M6 98V42Q12 5 50 5T94 42V98L82 92V46Q66 28 50 30T18 46V92Z'];
+const SKIN=['#ff7a59','#4db5ff','#ff8fc0','#8f7bff','#5fd0c0','#ff5c5c','#c8a0ff','#f4a259','#7cc4a0','#e8e0f0'];
+const HAT=['#6a45ad','#d42a1c','#6a45ad','#d42a1c','#1557d6','#6a45ad','#8a3b12','#6a45ad','#fff0a8','#5a2417'];
+let uid=0;
+const face=(i,lies=0)=>{const id='c'+uid++,h=HEAD[i%5],n=16+Math.min(lies,4)*10,b=[-3,3,0][i%3];
+return `<svg viewBox="-2 -12 118 116" aria-hidden="true"><clipPath id="${id}"><path d="${h}"/></clipPath><path d="${h}" fill="${SKIN[i]}"/><path d="M0 0H34Q14 60 46 104H0Z" fill="#231338" opacity=".16" clip-path="url(#${id})"/><path d="${HAIR[i]}" fill="${HAT[i]}"/>
+<circle cx="34" cy="51" r="10" fill="#fff"/><circle cx="66" cy="51" r="10" fill="#fff"/><circle cx="38" cy="52" r="5" fill="#231338"/><circle cx="70" cy="52" r="5" fill="#231338"/>
+<path d="M23 ${40-b}L44 ${40+b}M56 ${40+b}L77 ${40-b}" stroke="#231338" stroke-width="4" stroke-linecap="round"/>
+<path d="${['M34 82Q50 92 66 80','M36 84H64','M36 80Q52 94 68 76Z','M38 86Q54 78 66 84'][i%4]}" fill="none" stroke="#231338" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="46" y="58" width="${n}" height="13" rx="6.5" fill="${SKIN[i]}"/><rect x="46" y="65" width="${n}" height="6" rx="3" fill="#231338" opacity=".22"/></svg>`};
+const hang=(x,y,w,t,c,r)=>`<g transform="translate(${x} 196) rotate(${r})"><path d="M0 0V${y}" stroke="#231338" stroke-width="3"/><rect x="${-w/2+5}" y="${y+6}" width="${w}" height="62" rx="10" fill="#e09a00"/><rect x="${-w/2}" y="${y}" width="${w}" height="62" rx="10" fill="${c}"/><text x="0" y="${y+40}" text-anchor="middle" fill="#fff" font-size="${t.length>2?21:26}" font-family="Lilita One,Impact,sans-serif">${t}</text></g>`;
+const POSTER=`<svg viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una cara de nariz larguísima de la que cuelgan tres cartas: sí, no y depende"><circle cx="112" cy="178" r="176" fill="#ffb300"/>
+<clipPath id="pc"><path d="M-30 176C-30 74 30 34 98 34S214 80 212 172 178 344 92 344-30 270-30 176Z"/></clipPath>
+<path d="M-30 176C-30 74 30 34 98 34S214 80 212 172 178 344 92 344-30 270-30 176Z" fill="#ff7a59"/><path d="M-40 20H50Q-10 190 70 350H-40Z" fill="#231338" opacity=".16" clip-path="url(#pc)"/>
+<path d="M-40 150C-36 40 34 6 102 10S222 74 218 142Q170 82 104 92T-40 150Z" fill="#231338"/><path d="M60 34Q110 18 160 46" stroke="#5d3f8c" stroke-width="8" stroke-linecap="round" fill="none"/>
+<circle cx="62" cy="164" r="30" fill="#fff"/><circle cx="148" cy="164" r="30" fill="#fff"/><circle cx="77" cy="168" r="14" fill="#231338"/><circle cx="163" cy="168" r="14" fill="#231338"/><circle cx="82" cy="162" r="4" fill="#fff"/><circle cx="168" cy="162" r="4" fill="#fff"/>
+<path d="M30 164A32 32 0 0 1 94 164ZM116 164A32 32 0 0 1 180 164Z" fill="#e85f3f"/><path d="M26 128L88 118M122 118L184 106" stroke="#231338" stroke-width="12" stroke-linecap="round"/>
+<path d="M56 268Q110 296 160 250" stroke="#231338" stroke-width="10" stroke-linecap="round" fill="none"/>
+${hang(200,32,50,'SÍ','#1557d6',3)}${hang(260,16,54,'NO','#d42a1c',-3)}${hang(326,36,64,'DEP…','#a3197d',2)}
+<rect x="98" y="180" width="282" height="38" rx="19" fill="#ff7a59"/><path d="M98 201H380Q378 218 361 218H117Q98 218 98 201Z" fill="#d9532f"/><rect x="220" y="186" width="130" height="6" rx="3" fill="#ffb59f"/></svg>`;
+
+// ---------- Screens ----------
+const $=s=>document.querySelector(s),app=$('#app'),KEY='caradura1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let S={at:'home',names:['','','',''],goal:3,level:1,packs:PACKS.map((t,i)=>i),sig:MAZO.length,seen:[],g:null},left=0,tick=0,err='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const nm=i=>esc(S.g.p[i].name);
+const left1=n=>n===1?'Le queda 1 dilema':`Le quedan ${n} dilemas`;
+const bar=()=>`<div class="bar"><ul class="score">${S.g.p.map((p,i)=>`<li class="${i===S.g.turn?'on':''}"><span role="img" aria-label="${nm(i)}, ${p.hand.length} por soltar">${face(i,p.lies)}</span><span aria-hidden="true">${p.hand.length}</span></li>`).join('')}</ul><button class="alt" data-a="rules">Reglas</button></div>`;
+const who=(list,a,on)=>`<div class="who">${list.map(i=>`<button data-a="${a}" data-v="${i}" ${on?`aria-pressed="${on(i)}"`:''}>${face(i,S.g.p[i].lies)}${nm(i)}</button>`).join('')}</div>`;
+const main=(a,t,off)=>`<button class="main" data-a="${a}" ${off?'disabled':''}>${t}</button>`;
+const tag=(v,c='')=>`<span class="tag t${v} ${c}">${SAY[v]}</span>`;
+const all=()=>S.g.p.map((p,i)=>i);
+
+const VIEW={
+home:()=>`${POSTER}<h1 tabindex="-1">Cara dura</h1><p>Dilemas incómodos, amigos sin escrúpulos. De 3 a 10 personas con un solo celular.</p>
+<div class="go">${S.g?main('resume','Continuar partida')+'<button class="alt" data-a="setup">Partida nueva</button>':main('setup','Jugar')}<button class="alt" data-a="rules">Cómo se juega</button></div>`,
+
+setup:()=>`<div class="bar"><h1 tabindex="-1">¿Quiénes juegan?</h1></div>
+<section>${S.names.map((n,i)=>`<div class="row">${face(i)}<input id="n${i}" data-n="${i}" value="${esc(n)}" maxlength="14" placeholder="Jugador ${i+1}" aria-label="Nombre del jugador ${i+1}" autocomplete="off" enterkeyhint="next">${S.names.length>3?`<button class="x" data-a="del" data-v="${i}" aria-label="Quitar jugador ${i+1}">×</button>`:''}</div>`).join('')}
+${S.names.length<10?'<button class="alt" data-a="add">Agregar jugador</button>':''}</section>
+<section><h2>Dilemas por persona</h2><div class="pick">${[[3,'3, rápida'],[4,'4, normal'],[5,'5, larga']].map(([n,t])=>`<button data-a="goal" data-v="${n}" aria-pressed="${S.goal===n}">${t}</button>`).join('')}</div></section>
+<section><h2>Nivel</h2><div class="pick">${LEVELS.map((t,i)=>`<button data-a="level" data-v="${i}" aria-pressed="${S.level===i}">${t}</button>`).join('')}</div><p>${['Dilemas sencillos, sin temas de adultos.','Para jugar con todas las edades.','Incluye infidelidades, fiesta y preguntas picantes.'][S.level]}</p></section>
+<section><h2>Temas</h2><div class="pick">${themes(S.level).map(i=>`<button data-a="pack" data-v="${i}" aria-pressed="${S.packs.includes(i)}">${PACKS[i]}</button>`).join('')}</div><p role="status">${pool(S.packs,S.level).length-3} dilemas en juego.</p></section>
+<div class="go">${err?`<p class="err" role="alert">${err}</p>`:''}${main('start','Repartir dilemas')}<button class="alt" data-a="home">Volver</button></div>`,
+
+pass:()=>`${bar()}<div class="mid in">${face(S.g.turn,S.g.p[S.g.turn].lies)}<h1 tabindex="-1">Pásale el celular a ${nm(S.g.turn)}</h1><p>Lo que sigue es secreto. Que nadie más mire.</p></div><div class="go">${main('secret',`Soy ${nm(S.g.turn)}`)}</div>`,
+
+secret(){const g=S.g;return `<div class="want">${tag(g.want,'flip')}<h1 tabindex="-1" style="font-size:26px">Encuentra a quien te responda esto</h1></div>
+<section><h2>Elige un dilema</h2><div class="hand">${g.p[g.turn].hand.map(c=>`<button data-a="q" data-v="${c}" aria-pressed="${g.q===c}">${Q[c].t}</button>`).join('')}</div></section>
+<section><h2>¿A quién se lo preguntas?</h2>${who(all().filter(i=>i!==g.turn),'to',i=>g.to===i)}</section>
+<div class="go">${main('ask','Preguntar',g.q===null||g.to===null)}</div>`},
+
+ask(){const g=S.g;return `${bar()}<div class="mid in"><h1 tabindex="-1">${nm(g.to)}, ¿qué harías?</h1><div class="q"><small>Pregunta ${nm(g.turn)}</small>${Q[g.q].t}</div><p>Responde en voz alta. Mentir se vale. Si depende, explica de qué.</p></div>
+<div class="go"><div class="ans">${SAY.map((t,i)=>`<button class="tag t${i}" data-a="ans" data-v="${i}" ${g.ans===null?'':`aria-pressed="${g.ans===i}"`}>${t}</button>`).join('')}</div>${main('reveal','Revelar la predicción',g.ans===null)}</div>`},
+
+shown(){const g=S.g,r=rivals(g),n=g.p[g.turn].hand.length;return `${bar()}<h1 tabindex="-1">${g.hit?`¡${nm(g.turn)} acertó!`:`${nm(g.turn)} falló`}</h1>
+<div class="two"><div>${nm(g.to)} dijo${tag(g.ans)}</div><div>${nm(g.turn)} buscaba${tag(g.want,'flip')}</div></div>
+<p>${g.hit?'Se deshace del dilema.':'Cambia el dilema por otro.'} ${left1(n)}.</p>
+${r.length?`<section><h2>¿Alguien cree que ${nm(g.to)} miente?</h2><p>Toca la cara de quien quiera retar.</p>${who(r,'duel')}</section>`:`<p>${g.p[g.to].hand.length<2?`A ${nm(g.to)} le queda un solo dilema, así que nadie puede retarle.`:'Nadie tiene suficientes dilemas para retar.'}</p>`}
+<div class="go">${main('next',r.length?'Nadie, siguiente turno':'Siguiente turno')}</div>`},
+
+duel(){const g=S.g,i=S.side?g.to:g.by;return `${bar()}<div class="mid">${face(i,g.p[i].lies)}<h1 tabindex="-1">${S.side?`${nm(i)}, defiéndete`:`${nm(i)}, convéncelos`}</h1><p>${S.side?'Tienes 20 segundos para probar que dijiste la verdad.':`Tienes 20 segundos para probar que ${nm(g.to)} miente.`}</p><div class="clock" id="clock" role="timer">${left||20}</div></div>
+<div class="go">${main(tick?'after':'clock',tick?'Listo':'Empezar a contar')}${S.side?`<button class="alt" data-a="confess">Está bien, mentí</button>`:''}</div>`},
+
+vote(){const g=S.g,n=g.liars.length;return `${bar()}<h1 tabindex="-1">¿${nm(g.to)} miente?</h1><p>A la cuenta de tres voten todos con el pulgar: arriba si dice la verdad, abajo si miente. Luego toquen a quienes votaron <b>abajo</b>.</p>${who(all(),'liar',i=>g.liars.includes(i))}
+<p role="status"><b>Miente: ${n}. Dice la verdad: ${g.p.length-n}.</b></p><div class="go">${main('count','Contar votos')}</div>`},
+
+verdict(){const g=S.g,o=g.out;return `${bar()}<div class="mid in">${face(g.to,g.p[g.to].lies)}<h1 tabindex="-1">${o===null?'Empate':o?`${nm(g.to)} mintió`:`${nm(g.to)} dijo la verdad`}</h1><p>${o===null?'Nadie pasa dilemas. La duda queda en el aire.':o?`Le crece la nariz y recibe un dilema de ${nm(g.by)}.`:`${nm(g.by)} acusó sin razón y recibe un dilema de ${nm(g.to)}.`}</p></div><div class="go">${main('next','Siguiente turno')}</div>`},
+
+end(){const g=S.g,top=k=>{const m=Math.max(...g.p.map(p=>p[k]));return m?[m,all().filter(i=>g.p[i][k]===m).map(nm).join(', ')]:null},l=top('lies'),h=top('hits');
+return `<div class="mid in">${face(g.turn,g.p[g.turn].lies)}<h1 tabindex="-1">¡Ganó ${nm(g.turn)}!</h1><p>Se quedó sin dilemas y, quizá, sin escrúpulos.</p></div>
+<section><h2>Mejor ojo</h2><p>${h[1]}, con ${h[0]} ${h[0]===1?'acierto':'aciertos'}.</p><h2>Cara más dura</h2><p>${l?`${l[1]}, con ${l[0]} ${l[0]===1?'mentira descubierta':'mentiras descubiertas'}.`:'Nadie. O todos mienten muy bien.'}</p></section>
+<div class="go">${main('again','Revancha')}<button class="alt" data-a="setup">Cambiar jugadores</button></div>`}
+};
+
+function draw(focus=true){
+  document.body.className=S.at==='pass'||S.at==='secret'?'dark':'';
+  app.className=S.at;$('#top').hidden=S.at!=='home';
+  app.innerHTML=VIEW[S.at]();save();
+  if(focus){scrollTo(0,0);$('h1').focus({preventScroll:true})}
+}
+const go=at=>{stop();err='';S.at=at;draw()};
+function stop(){clearInterval(tick);tick=0;left=0}
+// Redraw in place after a toggle, keeping keyboard focus on the same control.
+function same(b){const s=`[data-a="${b.dataset.a}"][data-v="${b.dataset.v}"]`;draw(false);$(s)?.focus({preventScroll:true})}
+function start(){
+  if(!enough(S.names.length,S.goal,S.packs,S.level)){err='Faltan dilemas para tanta gente. Activa más temas.';return draw(false)}
+  const names=[];
+  S.names.forEach((n,i)=>{const b=n.trim()||`Jugador ${i+1}`;let t=b,k=2;while(names.includes(t))t=`${b} ${k++}`;names.push(t)});
+  const all=pool(S.packs,S.level);if(all.every(i=>S.seen.includes(i)))S.seen=S.seen.filter(i=>!all.includes(i));
+  S.g=deal(names,S.goal,S.packs,S.level,S.seen);go('pass');
+}
+const ACT={
+  home:()=>go('home'),setup(){if(S.at==='end')S.g=null;go('setup')},again:start,start,
+  resume:()=>go(S.back||'pass'),
+  rules(){$('#quit').hidden=!S.g||S.at==='home';$('#rules').showModal()},
+  add(){S.names.push('');draw(false);$('#n'+(S.names.length-1)).focus()},
+  del(v){S.names.splice(v,1);draw(false);$('#n'+Math.min(v,S.names.length-1)).focus()},
+  level(v,b){S.level=v;err='';same(b)},
+  goal(v,b){S.goal=v;err='';same(b)},
+  pack(v,b){S.packs=S.packs.includes(v)?S.packs.filter(x=>x!==v):[...S.packs,v];err='';same(b)},
+  secret:()=>go('secret'),
+  q(v,b){S.g.q=v;same(b)},to(v,b){S.g.to=v;same(b)},
+  ask(){S.seen=[...new Set([...S.seen,S.g.q])];go('ask')},
+  ans(v,b){S.g.ans=v;same(b)},
+  reveal(){reveal(S.g);go(S.g.p[S.g.turn].hand.length?'shown':'end')},
+  duel(v){S.g.by=v;S.side=0;go('duel')},
+  clock(){const end=Date.now()+20000;left=20;tick=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));$('#clock').textContent=left||'¡Ya!';if(!left){clearInterval(tick)}},200);draw(false);$('.main').focus({preventScroll:true})},
+  after(){if(S.side)go('vote');else{S.side=1;go('duel')}},
+  confess(){settle(S.g,true);go('verdict')},
+  liar(v,b){const l=S.g.liars;S.g.liars=l.includes(v)?l.filter(x=>x!==v):[...l,v];same(b)},
+  count(){settle(S.g,count(S.g));go('verdict')},
+  next(){advance(S.g);go('pass')}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a](b.dataset.v===undefined?undefined:+b.dataset.v,b)});
+app.addEventListener('input',e=>{const i=e.target.dataset.n;if(i!==undefined){S.names[i]=e.target.value;save()}});
+app.addEventListener('keydown',e=>{const i=e.target.dataset.n;if(e.key==='Enter'&&i!==undefined){const n=$('#n'+(+i+1));n?n.focus():e.target.blur()}});
+$('#quit').addEventListener('click',()=>{$('#rules').close();S.g=null;go('home')});
+
+// Open index.html#test to play 2,000 random games and check the rules hold.
+function test(){
+  const ok=(c,m)=>{if(!c)throw Error(m)};let turns=0,duels=0;
+  const cards=Q.filter(q=>q.p>=0),every=PACKS.map((t,i)=>i);
+  ok(new Set(cards.map(q=>q.t)).size===cards.length,'repeated dilemma');
+  cards.forEach(q=>ok(q.t.endsWith('?')&&q.l>=0&&q.p>=0,q.t));
+  LEVELS.forEach((t,l)=>ok(enough(10,5,every,l),'too few cards: '+t));
+  for(let k=0;k<2000;k++){
+    const n=3+rnd(8),goal=3+rnd(3),level=rnd(3),packs=shuffle(every).slice(0,1+rnd(every.length));
+    if(!enough(n,goal,packs,level))continue;
+    const g=deal(Array.from({length:n},(_,i)=>'J'+i),goal,packs,level),size=pool(packs,level).length;
+    for(let t=0;;t++){
+      ok(t<5000,'game never ends');turns++;
+      const me=g.p[g.turn],before=me.hand.length;
+      g.q=me.hand[rnd(before)];g.to=(g.turn+1+rnd(n-1))%n;g.ans=rnd(3);reveal(g);
+      ok(me.hand.length===before-(g.ans===g.want),'hand size after reveal');
+      const cards=[...g.deck,...g.used,...g.p.flatMap(p=>p.hand)];
+      ok(cards.length===size&&new Set(cards).size===size&&!cards.includes(undefined),'card lost or duplicated');
+      if(!me.hand.length)break;
+      const r=rivals(g);
+      if(r.length&&rnd(2)){duels++;g.by=r[rnd(r.length)];g.liars=g.p.map((p,i)=>i).filter(()=>rnd(2));
+        const a=g.p[g.by].hand.length,b=g.p[g.to].hand.length,o=count(g),d=o===null?0:o?1:-1;settle(g,o);
+        ok(g.p[g.by].hand.length===a-d&&g.p[g.to].hand.length===b+d,'duel transfer');
+        ok(g.p.every(p=>p.hand.length),'nobody wins by duel')}
+      advance(g);
+    }
+  }
+  return `ok: ${cards.length} dilemmas, ${turns} turns, ${duels} duels`;
+}
+function boot(d){
+  let old=d&&d.at?d:null;
+  if(!old)try{old=JSON.parse(localStorage.getItem(KEY));if(old&&old.g&&old.at!=='home'&&old.at!=='setup'){old.back=old.at;old.at='home'}}catch{}
+  // Card positions only mean something for the same deck: after a change keep the names, drop the game.
+  if(old&&old.sig!==S.sig)old={at:"home",names:old.names,goal:old.goal};
+  if(old&&VIEW[old.at])S={...S,...old};
+  // Never reopen on a private hand: ask for the right player first.
+  if(S.at==='secret')S.at='pass';if(S.back==='secret')S.back='pass';
+  if(S.back==='end'){S.g=null;S.back=null}
+  if(location.hash==='#test')document.title=test();
+  draw(false);
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
