@@ -25,7 +25,6 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Sin escrúpulos","url":"https://sin-escrupulos.netlify.app/","image":"https://sin-escrupulos.netlify.app/tarjeta.png","description":"Juego de fiesta sobre dilemas morales para jugar con un solo celular.","inLanguage":"es","genre":"Juego de fiesta","applicationCategory":"GameApplication","operatingSystem":"Cualquiera con navegador web","gamePlatform":"Navegador web","numberOfPlayers":{"@type":"QuantitativeValue","minValue":3,"maxValue":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"}}
 </script>
-<meta name="claude:search" content="Sin escrúpulos es un juego de fiesta en español sobre dilemas morales y escrúpulos, para 3 a 10 personas con un solo celular. Cada quien predice si otro jugador responderá sí, no o depende, y el grupo puede retar a quien crea que miente. Trae 483 dilemas en 12 temas y tres niveles: niños, familiar y adultos. Tiene fondo amarillo y caras ilustradas a las que les crece la nariz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
 :root{color-scheme:light;--sun:#ffc917;--sun2:#ffb300;--ink:#231338;--ink2:#38215a;--card:#fff;--si:#1557d6;--no:#d42a1c;--dep:#a3197d;--big:"Lilita One",Impact,sans-serif}
@@ -34,7 +33,6 @@
 html,body{height:100%}
 body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-wrap:break-word;transition:background-color .25s}
 body.dark{background:var(--ink);color:#fff}
-#top{position:fixed;z-index:2;top:max(8px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
 #app{min-height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
 h1,h2{font-family:var(--big);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;outline:0}
 h1{font-size:clamp(32px,9vw,42px)}h2{font-size:22px}
@@ -107,7 +105,6 @@ section{display:grid;gap:10px}
 </style>
 </head>
 <body>
-<claude-header id="top"></claude-header>
 <main id="app"><h1>Sin escrúpulos</h1>
 <p>Juego de dilemas morales para 3 a 10 personas con un solo celular. Trae 483 preguntas sobre dinero, amor, trabajo, familia y más, con niveles para niños, familia y adultos.</p>
 <p>Predice si tus amigos responderán sí, no o depende. Pueden mentir, y tú puedes retarlos.</p>
@@ -800,7 +797,7 @@ return `<div class="mid in">${face(g.turn,g.p[g.turn].lies)}<h1 tabindex="-1">¡
 
 function draw(focus=true){
   document.body.className=S.at==='pass'||S.at==='secret'?'dark':'';
-  app.className=S.at;$('#top').hidden=S.at!=='home';
+  app.className=S.at;
   app.innerHTML=VIEW[S.at]();save();
   if(focus){scrollTo(0,0);$('h1').focus({preventScroll:true})}
 }
@@ -883,9 +880,9 @@ function test(){
 }
 // Safari before iOS 14.1 ignores gap in flex rows and columns.
 {const t=document.createElement('div');t.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';t.append(document.createElement('i'),document.createElement('i'));document.body.append(t);if(!t.scrollHeight)document.documentElement.className='nogap';t.remove()}
-function boot(d){
-  let old=d&&d.at?d:null;
-  if(!old)try{old=JSON.parse(localStorage.getItem(KEY));if(old&&old.g&&old.at!=='home'&&old.at!=='setup'){old.back=old.at;old.at='home'}}catch{}
+function boot(){
+  let old=null;
+  try{old=JSON.parse(localStorage.getItem(KEY));if(old&&old.g&&old.at!=='home'&&old.at!=='setup'){old.back=old.at;old.at='home'}}catch{}
   // Card positions only mean something for the same deck: after a change keep the names, drop the game.
   if(old&&old.sig!==S.sig)old={at:"home",names:old.names,goal:old.goal};
   if(old&&VIEW[old.at])S={...S,...old};
@@ -895,9 +892,7 @@ function boot(d){
   if(location.hash==='#test')document.title=test();
   draw(false);
 }
-const hot=(window.claude||{}).hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>S);
-if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+boot();
 }
 </script>
 </body>
