@@ -109,4 +109,6 @@ Las tipografías, Lilita One y Figtree, se cargan desde Google Fonts. Sin conexi
 
 Inspirado en los juegos de mesa de dilemas morales, en especial *A Question of Scruples*, creado por Henry Makow en 1984. Este es un proyecto independiente, sin relación con ese juego ni con sus titulares. Los dilemas y las ilustraciones son propios.
 
-El repositorio todavía no tiene una licencia definida.
+## Licencia
+
+[MIT](LICENSE). Puedes usar, modificar y compartir el juego, incluidos sus dilemas e ilustraciones, si conservas el aviso de licencia.
