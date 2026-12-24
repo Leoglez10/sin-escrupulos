@@ -6,6 +6,8 @@ En tu turno recibes una predicción secreta: sí, no o depende. Elige un dilema 
 
 Trae 362 dilemas en 12 temas y tres niveles: niños, familiar y adultos.
 
+**Jugar:** https://cara-dura.netlify.app
+
 ## Usarlo
 
 Abre `public/index.html` en el navegador. Es un solo archivo, sin instalación ni servidor.
