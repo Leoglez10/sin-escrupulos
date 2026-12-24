@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sin escrúpulos: juego de dilemas morales para jugar con amigos</title>
-<meta name="description" content="Juego de fiesta gratis en español: responde dilemas morales, miente y descubre a tus amigos. 362 preguntas para niños, familia y adultos. Un solo celular.">
+<meta name="description" content="Juego de fiesta gratis en español: responde dilemas morales, miente y descubre a tus amigos. 483 preguntas para niños, familia y adultos. Un solo celular.">
 <link rel="canonical" href="https://sin-escrupulos.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sin escrúpulos">
@@ -25,7 +25,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Sin escrúpulos","url":"https://sin-escrupulos.netlify.app/","image":"https://sin-escrupulos.netlify.app/tarjeta.png","description":"Juego de fiesta sobre dilemas morales para jugar con un solo celular.","inLanguage":"es","genre":"Juego de fiesta","applicationCategory":"GameApplication","operatingSystem":"Cualquiera con navegador web","gamePlatform":"Navegador web","numberOfPlayers":{"@type":"QuantitativeValue","minValue":3,"maxValue":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"}}
 </script>
-<meta name="claude:search" content="Sin escrúpulos es un juego de fiesta en español sobre dilemas morales y escrúpulos, para 3 a 10 personas con un solo celular. Cada quien predice si otro jugador responderá sí, no o depende, y el grupo puede retar a quien crea que miente. Trae 362 dilemas en 12 temas y tres niveles: niños, familiar y adultos. Tiene fondo amarillo y caras ilustradas a las que les crece la nariz.">
+<meta name="claude:search" content="Sin escrúpulos es un juego de fiesta en español sobre dilemas morales y escrúpulos, para 3 a 10 personas con un solo celular. Cada quien predice si otro jugador responderá sí, no o depende, y el grupo puede retar a quien crea que miente. Trae 483 dilemas en 12 temas y tres niveles: niños, familiar y adultos. Tiene fondo amarillo y caras ilustradas a las que les crece la nariz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
 :root{color-scheme:light;--sun:#ffc917;--sun2:#ffb300;--ink:#231338;--ink2:#38215a;--card:#fff;--si:#1557d6;--no:#d42a1c;--dep:#a3197d;--big:"Lilita One",Impact,sans-serif}
@@ -93,25 +93,26 @@ h1:focus-visible{outline:0}
 .pick button[aria-pressed=true]{background:var(--ink);color:#fff}
 .err{font-weight:800;color:#9c1408}
 section{display:grid;gap:10px}
-dialog{border:0;border-radius:22px;background:#fff;color:var(--ink);max-width:480px;width:calc(100% - 32px);padding:24px;max-height:86dvh;overflow:auto}
-dialog::backdrop{background:#231338cc}
-dialog ol{padding-inline-start:1.3em;margin:14px 0;display:grid;gap:10px}
-dialog .main{width:100%;background:var(--ink);color:#fff}dialog .alt{width:100%;margin-top:6px}
+#rules{position:fixed;z-index:4;top:0;right:0;bottom:0;left:0;display:flex;padding:16px;overflow:auto;background:#231338cc;-webkit-overflow-scrolling:touch}
+#rules>div{margin:auto;border-radius:22px;background:#fff;color:var(--ink);max-width:480px;width:100%;padding:24px}
+#rules ol{padding-inline-start:1.3em;margin:14px 0;display:grid;gap:10px}
+#rules .main{width:100%;background:var(--ink);color:#fff}#rules .alt{width:100%;margin-top:6px}
 @media (prefers-reduced-motion:no-preference){
 .flip{animation:flip .55s .15s cubic-bezier(.2,.9,.3,1.2) backwards}
 .in{animation:in .3s ease-out}
 }
 @keyframes flip{from{transform:perspective(600px) rotateY(180deg);opacity:0}}
 @keyframes in{from{transform:translateY(14px);opacity:0}}
+.nogap #app>*+:not(.go),.nogap .mid>*+*{margin-top:16px}.nogap .pick button,.nogap .score li{margin:0 8px 8px 0}.nogap .row>*+*,.nogap .want>*+*{margin-left:10px}
 </style>
 </head>
 <body>
 <claude-header id="top"></claude-header>
 <main id="app"><h1>Sin escrúpulos</h1>
-<p>Juego de dilemas morales para 3 a 10 personas con un solo celular. Trae 362 preguntas sobre dinero, amor, trabajo, familia y más, con niveles para niños, familia y adultos.</p>
+<p>Juego de dilemas morales para 3 a 10 personas con un solo celular. Trae 483 preguntas sobre dinero, amor, trabajo, familia y más, con niveles para niños, familia y adultos.</p>
 <p>Predice si tus amigos responderán sí, no o depende. Pueden mentir, y tú puedes retarlos.</p>
 <noscript><p>Activa JavaScript en tu navegador para jugar.</p></noscript></main>
-<dialog id="rules" aria-labelledby="rt">
+<div id="rules" hidden><div role="dialog" aria-modal="true" aria-labelledby="rt">
 <h2 id="rt">Cómo se juega</h2>
 <ol>
 <li>Todos empiezan con la misma cantidad de dilemas. <b>Gana quien se quede sin ninguno.</b></li>
@@ -122,9 +123,9 @@ dialog .main{width:100%;background:var(--ink);color:#fff}dialog .alt{width:100%;
 <li>Quien gana la votación le pasa uno de sus dilemas a quien pierde. Si hay empate, no pasa nada.</li>
 <li>Con un solo dilema no puedes retar ni ser retado.</li>
 </ol>
-<form method="dialog"><button class="main">Entendido</button></form>
+<button class="main" id="ok">Entendido</button>
 <button class="alt" id="quit">Terminar esta partida</button>
-</dialog>
+</div></div>
 <script type="text/plain" id="mazo">
 Para agregar un dilema, escribe una línea que empiece con "- " debajo de su tema (#) y su nivel (##).
 Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los de niños; Adultos suma los familiares.
@@ -163,6 +164,15 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Le pegas a una planta del vecino con el balón y se rompe. ¿La acomodas para que parezca entera?
 - Te prestaron un libro y le cayó café. ¿Lo devuelves sin mencionarlo?
 ## adultos
+- Ves a tu vecino desnudo por la ventana y no se ha dado cuenta. ¿Le avisas?
+- En el gimnasio alguien se tarda mucho en una máquina por estar tomándose fotos. ¿Le dices algo?
+- Un desconocido llora solo en el transporte público. ¿Te acercas?
+- Te ofrecen saltarte una lista de espera médica porque conoces al doctor. ¿Aceptas?
+- Te llega una multa de tu coche, pero manejaba tu pareja. ¿Le pides que la pague?
+- Tu vecina te pregunta si oíste su discusión de anoche. La oíste completa. ¿Lo admites?
+- Un vendedor te cae bien, pero sabes que su mercancía es robada. ¿Le compras?
+- Te piden firmar por una causa que no entiendes y hay gente mirando. ¿Firmas?
+- Chocas levemente un coche de lujo y no hay cámaras. ¿Esperas al dueño?
 - Un policía te va a multar. ¿Inventas una emergencia familiar para librarte?
 - Un restaurante que amas tiene una cucaracha en el baño. ¿Lo cuentas en una reseña pública?
 - Escuchas a tus vecinos pelear a gritos cada noche. ¿Llamas a la policía?
@@ -202,6 +212,16 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Tu banco cobra de menos cada mes por un error. ¿Lo reportas?
 - Heredas una casa y tu primo la necesita más que tú. ¿Se la cedes?
 ## adultos
+- Tu amigo gana diez veces más que tú y siempre propone dividir en partes iguales. ¿Se lo reclamas?
+- Te heredan todo a ti y nada a tus hermanos. ¿Lo repartes?
+- Tu pareja tiene una deuda enorme y te lo dice después de la boda. ¿La pagas con tus ahorros?
+- Te ofrecen dinero por casarte con alguien que necesita papeles. ¿Aceptas?
+- Un familiar te pide dinero para operarse y sospechas que miente. ¿Se lo das?
+- Venderías más si dijeras que tu producto es artesanal, y no lo es. ¿Lo dices?
+- Ganas un premio enorme. ¿Se lo ocultas a tu familia?
+- Tu amigo te propone invertir en algo que huele a fraude, pero ya está ganando. ¿Le entras?
+- Te pagan muy bien por un trabajo que consiste en convencer a la gente de endeudarse. ¿Lo tomas?
+- ¿Firmarías un acuerdo prenupcial si tu pareja te lo pide una semana antes de la boda?
 - Te ofrecen el doble de tu sueldo en una empresa que contamina un río. ¿Aceptas?
 - Tu seguro pagaría más si exageras un poco los daños. ¿Los exageras?
 - Pagarías menos impuestos si omites un ingreso que nadie puede rastrear. ¿Lo omites?
@@ -236,6 +256,20 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Tu pareja quiere ponerle a su hijo un nombre espantoso. ¿Se lo permites?
 - Vieron juntos una serie y tú ya adelantaste tres capítulos. ¿Lo confiesas?
 ## adultos
+- Tu pareja engordó y te pregunta si aún te gusta igual. No es así. ¿Se lo dices?
+- Encuentras un anillo de compromiso escondido y no quieres casarte. ¿Hablas antes de que lo saque?
+- Tu pareja te perdonó una infidelidad y ahora descubres una suya. ¿La perdonas?
+- Tu ex se casa y te invita. ¿Vas?
+- Tu mejor amigo te confiesa que engañó a su pareja, que también es tu amiga. ¿Guardas el secreto?
+- Tu pareja quiere hijos y tú ya sabes que no. ¿Se lo dices hoy, aunque se acabe la relación?
+- Alguien te ama con locura y tú solo le tienes cariño. ¿Te quedas por comodidad?
+- Terminaron hace un mes y su cumpleaños es hoy. ¿Le escribes?
+- Tu pareja sigue siendo muy amiga de su ex. ¿Le pides que se aleje?
+- Te enteras de que tu pareja leyó todos tus mensajes y no encontró nada. ¿La perdonas?
+- Tu pareja ya no quiere intimidad desde hace un año. ¿Te quedas?
+- ¿Volverías con quien te rompió el corazón si te lo pidiera esta noche?
+- Tu pareja se va un año al extranjero y te propone una pausa. ¿La aceptas?
+- Conoces a la nueva pareja de tu ex y sabes que tu ex es infiel. ¿Se lo adviertes?
 - Tu pareja deja el celular abierto en la mesa y llega un mensaje con corazones. ¿Lo lees?
 - Tu ex te escribe «te extraño» y tienes pareja. ¿Se lo cuentas a tu pareja?
 - Descubres que la pareja de tu amiga la engaña. ¿Se lo cuentas a ella?
@@ -273,6 +307,17 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Rompes la cafetera de la oficina antes de que llegue nadie. ¿Dejas una nota con tu nombre?
 - Te preguntan en tu último día qué piensas de tu jefe. ¿Dices la verdad?
 ## adultos
+- Tu jefe se atribuye tu proyecto ante los dueños. ¿Lo desmientes ahí mismo?
+- Estás embarazada, o tu pareja lo está, y tienes una entrevista. ¿Lo mencionas?
+- Encuentras los mensajes privados de tu jefe en la impresora. ¿Los lees?
+- Tu compañera llega con aliento alcohólico cada lunes. ¿Hablas con recursos humanos?
+- Te piden despedir a tu mejor amigo y conservas tu puesto si lo haces. ¿Lo despides?
+- Te ofrecen más dinero, pero trabajarías para alguien acusado de acoso. ¿Aceptas?
+- Ya decidiste renunciar y te pagan un curso carísimo. ¿Lo tomas antes de irte?
+- Descubres que tu compañero gana el doble por hacer lo mismo. ¿Se lo cuentas a los demás?
+- Tu cliente más importante hace comentarios machistas. ¿Lo confrontas y arriesgas la cuenta?
+- Tienes dos empleos remotos al mismo tiempo y nadie lo sabe. ¿Sigues así?
+- Un compañero murió y te ofrecen su puesto al día siguiente. ¿Lo aceptas de inmediato?
 - Un compañero querido roba material de la oficina. ¿Lo reportas?
 - Envías por error un chisme sobre tu jefe al grupo del trabajo. ¿Dices que te hackearon?
 - Un cliente te ofrece un regalo carísimo a escondidas. ¿Lo aceptas?
@@ -316,6 +361,17 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - En una foto grupal tú sales perfecto y los demás fatal. ¿La publicas?
 - Te toca cuidar a tus sobrinos y se comen todo el pastel. ¿Dices que fuiste tú?
 ## adultos
+- Tu mamá te pregunta si fue buena madre. Tienes reclamos. ¿Se los dices?
+- Tu mejor amigo se casa por dinero y te pide ser testigo. ¿Aceptas?
+- Tu hermano te debe dinero y se va de vacaciones a la playa. ¿Le reclamas?
+- Tu suegra entra a tu casa sin avisar. ¿Le quitas la llave?
+- Descubres que tu papá tiene otra pareja. ¿Se lo dices a tu mamá?
+- Tu amiga bebe demasiado y nadie le dice nada. ¿Se lo dices tú?
+- Tu familia vota por alguien que detestas y sale el tema en la cena. ¿Discutes?
+- Un amigo te pide ser donante para tener un hijo. ¿Aceptas?
+- Tus hijos adultos no quieren irse de casa. ¿Les pones fecha límite?
+- Tu abuelo dejó una carta con un secreto familiar muy fuerte. ¿La enseñas a todos?
+- Tu amigo de la infancia ahora piensa cosas que te parecen horribles. ¿Sigues siendo su amigo?
 - Ves al hijo adolescente de un amigo fumando a escondidas. ¿Se lo dices a tu amigo?
 - Tu mejor amigo comete un delito menor y la policía te interroga. ¿Lo proteges?
 - Tu hermana se va a casar con alguien que no soportas. ¿Se lo dices antes de la boda?
@@ -354,6 +410,10 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - El maestro más odiado te pide una evaluación anónima. ¿Le pones cero en todo?
 - Te dan una beca y sabes que tu amigo la necesitaba más. ¿Renuncias a ella?
 ## adultos
+- En la reunión de la escuela un papá te coquetea y tu pareja no fue. ¿Se lo cuentas?
+- Tu hijo golpeó a un niño que lo molestaba desde hace meses. ¿Lo felicitas en secreto?
+- Descubres que tu título tiene un error que te favorece. ¿Lo reportas?
+- Tu profesor de la universidad, ya sin darte clases, te invita a salir. ¿Aceptas?
 - Alguien te ofrece comprar la tesis ya hecha. ¿La compras?
 - Puedes inscribir a tu hijo en una gran escuela con un domicilio falso. ¿Lo haces?
 - Un maestro pide un «apoyo económico» para aprobarte. ¿Le pagas?
@@ -384,6 +444,14 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Puedes comprar diez mil seguidores muy baratos. ¿Los compras?
 - Alguien te cae mal, pero sus publicaciones son divertidísimas. ¿Le das «me gusta»?
 ## adultos
+- Tu pareja te pide la contraseña del celular «por confianza». ¿Se la das?
+- Encuentras el perfil secreto de tu jefe con opiniones escandalosas. ¿Se lo enseñas a alguien?
+- Una inteligencia artificial te entiende mejor que tu pareja. ¿Se lo cuentas a tu pareja?
+- Te ofrecen mucho dinero por vender fotos tuyas en traje de baño. ¿Aceptas?
+- Buscas a tu ex en redes desde una cuenta falsa. ¿Lo admitirías si te preguntan?
+- Tu amigo publica una vida perfecta y sabes que se está divorciando. ¿Le das «me gusta»?
+- Alguien te rechaza y puedes leer sus conversaciones sobre ti. ¿Las lees?
+- Viste al doctor de tu familia burlarse de pacientes en internet. ¿Lo denuncias?
 - Puedes ver en secreto dónde está tu pareja a toda hora. ¿Activas la ubicación?
 - Creas un perfil falso para saber si tu pareja coquetea en línea. ¿Le escribes?
 - Tu ex dejó su correo abierto en tu computadora. ¿Lees algo?
@@ -418,6 +486,13 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Queda la última rebanada y nadie se atreve. ¿La tomas sin preguntar?
 - El vuelo está sobrevendido y ofrecen dinero por quedarte. Tu amigo sí tiene que volar. ¿Te quedas?
 ## adultos
+- En un viaje de amigos, dos solteros quieren tu cuarto por una noche. ¿Se lo dejas?
+- Tu pareja quiere llevar a su mamá a la luna de miel. ¿Aceptas?
+- El hotel les da por error una suite carísima. ¿Lo avisas?
+- Un desconocido te paga la cena y espera compañía. ¿Te quedas a platicar?
+- Conoces a alguien increíble el último día de un viaje. ¿Pierdes el vuelo?
+- El restaurante olvidó cobrar la botella más cara. ¿Lo dices?
+- Tu grupo quiere probar algo ilegal en un país donde está permitido. ¿Participas?
 - En la aduana te preguntan si declaras algo y traes de más. ¿Dices que no?
 - Vas de viaje de trabajo y puedes cargar una cena romántica a la empresa. ¿Lo haces?
 - Rayas el coche rentado y el encargado no lo nota. ¿Lo dices?
@@ -454,6 +529,15 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Puedes conocer el futuro de tus hijos, pero no cambiarlo. ¿Lo miras?
 - Te vuelves invisible una hora dentro de un banco. ¿Sales con las manos vacías?
 ## adultos
+- Puedes borrar para siempre a tu ex de tu memoria. ¿Lo haces?
+- Un aparato te muestra todas las veces que tu pareja pensó en otra persona. ¿Lo miras?
+- Puedes repetir la mejor noche de tu vida, pero no recordarás a tu pareja actual. ¿La repites?
+- Te ofrecen veinte años más de vida a cambio de no volver a tener intimidad. ¿Aceptas?
+- Puedes saber quién de tus amigos habla mal de ti. ¿Quieres la lista?
+- El diablo te ofrece ser irresistible por un año, y luego nadie te querrá por otro. ¿Aceptas?
+- Tu pareja recibe un millón si pasa una noche con otra persona. ¿Estás de acuerdo?
+- Puedes ver el historial de búsquedas de todos los presentes si ellos ven el tuyo. ¿Aceptas?
+- Matan a un villano o meten a la cárcel a un inocente: tú decides cuál pasa. ¿Dejas morir al villano?
 - Un botón te da diez millones y borra un año de tu memoria al azar. ¿Lo aprietas?
 - Puedes saber con cuántas mentiras te conquistó tu pareja. ¿Preguntas el número?
 - Todos tus mensajes privados se harán públicos si no pagas todos tus ahorros. ¿Pagas?
@@ -487,6 +571,10 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Ves un cocodrilo precioso convertido en bolso de oferta. ¿Lo compras?
 - El perro de tu amigo es insoportable y te lo encargan una semana. ¿Inventas una alergia?
 ## adultos
+- Tu perro muerde a un ladrón y este te demanda. ¿Le pagas para evitar problemas?
+- Tu pareja te pide elegir entre ella y tu perro. ¿Eliges al perro?
+- Volar menos ayudaría al planeta, pero te invitan gratis a otro continente. ¿Vas?
+- Descubres que tu carnicero favorito vende carne de origen dudoso. ¿Vuelves?
 - Tu trabajo depende de una fábrica que daña una selva. ¿Firmas para cerrarla?
 - La cirugía de tu mascota cuesta todos tus ahorros. ¿La pagas?
 - Tu pareja es alérgica a tu gato de diez años. ¿Le buscas otro hogar al gato?
@@ -515,6 +603,16 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 - Tu amigo baila muy mal y lo están grabando. ¿Le avisas?
 - Rompiste la piñata antes de tiempo mientras la colgabas. ¿Le echas la culpa al viento?
 ## adultos
+- Tu amigo está por besar a alguien y sabes que tiene pareja. ¿Lo detienes?
+- Amaneces con un tatuaje que no recuerdas haberte hecho. ¿Se lo cuentas a tu familia?
+- Juegan a «verdad o reto» y te toca besar a alguien que te gusta en secreto. ¿Lo haces?
+- El festejado contrató un espectáculo para adultos y tu pareja no lo sabe. ¿Se lo dices?
+- Hiciste una confesión de amor con copas y no te arrepientes. ¿Finges que no te acuerdas?
+- Tu ex llega a la fiesta con alguien muy guapo. ¿Te vas?
+- Ves que alguien le echa algo raro a una bebida ajena. ¿Armas un escándalo ahí mismo?
+- Un amigo casado se quitó el anillo antes de entrar al bar. ¿Le dices algo?
+- Son las cinco de la mañana y trabajas a las ocho. ¿Te quedas a la última?
+- Alguien canta tus peores secretos en el brindis de tu boda. ¿Te ríes?
 - Tomaste solo dos copas y tu casa está cerca. ¿Manejas?
 - Tu amigo, con copas, quiere escribirle a su ex. ¿Le quitas el celular?
 - Despiertas en casa de un desconocido y no recuerdas su nombre. ¿Se lo preguntas?
@@ -528,6 +626,30 @@ Niveles: niños, familiar, adultos. Niños usa solo los suyos; Familiar suma los
 
 # Picante
 ## adultos
+- ¿Has fingido estar dormido para evitar intimidad, y lo admitirías aquí?
+- ¿Le dirías a tu pareja que su ropa interior favorita te quita las ganas?
+- Tu pareja propone un juego de roles y te da risa. ¿Lo intentas en serio?
+- Alguien del grupo te gusta. ¿Lo dirías esta noche?
+- ¿Saldrías con alguien que ya salió con tu mejor amigo?
+- Tu ex era mejor en la cama y tu pareja te pregunta. ¿Dices la verdad?
+- ¿Harías un trío si tu pareja lo propone?
+- Los padres de tu pareja están en el cuarto de junto. ¿Se aguantan las ganas?
+- Una persona que te encanta besa horrible. ¿Se lo dices para que mejore?
+- ¿Tendrías intimidad en la primera cita si hay mucha química?
+- Tu pareja quiere grabar un video íntimo solo para ustedes. ¿Aceptas?
+- ¿Le contarías a tu pareja tu fantasía más extraña?
+- Te descubren comprando en una tienda erótica. ¿Dices que es para un regalo?
+- Tu cita te confiesa que nunca ha estado con nadie. ¿Cambia algo para ti?
+- ¿Dejarías que tu pareja leyera tus mensajes con tu mejor amigo sobre su vida íntima?
+- Alguien famoso y casado te invita a su habitación. ¿Subes?
+- ¿Te quedarías en una relación perfecta, pero sin pasión?
+- Tu vecino muy atractivo toca la puerta en toalla porque se quedó afuera. ¿Lo dejas pasar?
+- ¿Saldrías con tu jefe si nadie se enterara jamás?
+- Te preguntan quién de esta mesa besa mejor, según tú. ¿Respondes con un nombre?
+- ¿Has pensado en otra persona estando con tu pareja, y se lo confesarías?
+- Un masaje se pone más coqueto de lo esperado y te gusta. ¿Se lo cuentas a tu pareja?
+- ¿Aceptarías una noche libre al año, sin preguntas, para los dos?
+- Tu pareja te pide apagar la luz siempre. ¿Le preguntas por qué?
 - Te preguntan con cuántas personas has estado. ¿Dices el número real?
 - Alguien que besa pésimo te pregunta qué tal. ¿Le dices la verdad?
 - Tu cita es muy atractiva y muy aburrida. ¿La invitas a tu casa?
@@ -685,7 +807,7 @@ function draw(focus=true){
 const go=at=>{stop();err='';S.at=at;draw()};
 function stop(){clearInterval(tick);tick=0;left=0}
 // Redraw in place after a toggle, keeping keyboard focus on the same control.
-function same(b){const s=`[data-a="${b.dataset.a}"][data-v="${b.dataset.v}"]`;draw(false);$(s)?.focus({preventScroll:true})}
+function same(b){const s=`[data-a="${b.dataset.a}"][data-v="${b.dataset.v}"]`;draw(false);const n=$(s);if(n)n.focus({preventScroll:true})}
 function start(){
   if(!enough(S.names.length,S.goal,S.packs,S.level)){err='Faltan dilemas para tanta gente. Activa más temas.';return draw(false)}
   const names=[];
@@ -696,7 +818,7 @@ function start(){
 const ACT={
   home:()=>go('home'),setup(){if(S.at==='end')S.g=null;go('setup')},again:start,start,
   resume:()=>go(S.back||'pass'),
-  rules(){$('#quit').hidden=!S.g||S.at==='home';$('#rules').showModal()},
+  rules(){$('#quit').hidden=!S.g||S.at==='home';rules(true)},
   add(){S.names.push('');draw(false);$('#n'+(S.names.length-1)).focus()},
   del(v){S.names.splice(v,1);draw(false);$('#n'+Math.min(v,S.names.length-1)).focus()},
   level(v,b){S.level=v;err='';same(b)},
@@ -718,7 +840,17 @@ const ACT={
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a](b.dataset.v===undefined?undefined:+b.dataset.v,b)});
 app.addEventListener('input',e=>{const i=e.target.dataset.n;if(i!==undefined){S.names[i]=e.target.value;save()}});
 app.addEventListener('keydown',e=>{const i=e.target.dataset.n;if(e.key==='Enter'&&i!==undefined){const n=$('#n'+(+i+1));n?n.focus():e.target.blur()}});
-$('#quit').addEventListener('click',()=>{$('#rules').close();S.g=null;go('home')});
+// A plain overlay: Safari before iOS 15.4 has no <dialog> and would leave the rules always on screen.
+let from=null;
+function rules(open){
+  if(open)from=document.activeElement;
+  $('#rules').hidden=!open;app.inert=open;
+  if(open){$('#rules').scrollTop=0;$('#ok').focus({preventScroll:true})}else if(from)from.focus({preventScroll:true});
+}
+$('#ok').addEventListener('click',()=>rules(false));
+$('#rules').addEventListener('click',e=>{if(e.target.id==='rules')rules(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rules').hidden)rules(false)});
+$('#quit').addEventListener('click',()=>{rules(false);S.g=null;go('home')});
 
 // Open index.html#test to play 2,000 random games and check the rules hold.
 function test(){
@@ -749,6 +881,8 @@ function test(){
   }
   return `ok: ${cards.length} dilemmas, ${turns} turns, ${duels} duels`;
 }
+// Safari before iOS 14.1 ignores gap in flex rows and columns.
+{const t=document.createElement('div');t.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';t.append(document.createElement('i'),document.createElement('i'));document.body.append(t);if(!t.scrollHeight)document.documentElement.className='nogap';t.remove()}
 function boot(d){
   let old=d&&d.at?d:null;
   if(!old)try{old=JSON.parse(localStorage.getItem(KEY));if(old&&old.g&&old.at!=='home'&&old.at!=='setup'){old.back=old.at;old.at='home'}}catch{}
@@ -761,9 +895,9 @@ function boot(d){
   if(location.hash==='#test')document.title=test();
   draw(false);
 }
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>S);
-hot?.ready?hot.ready(boot):boot(hot?.data);
+const hot=(window.claude||{}).hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 }
 </script>
 </body>

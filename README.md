@@ -31,13 +31,13 @@ Quien gana la votación le pasa uno de sus dilemas a quien pierde. Con un empate
 
 ## Niveles y temas
 
-Son **362 dilemas**, más 3 comodines para inventar el tuyo.
+Son **483 dilemas**, más 3 comodines para inventar el tuyo.
 
 | Nivel | Dilemas | Qué incluye |
 |---|---:|---|
 | Niños | 101 | Dilemas sencillos, sin temas de adultos |
 | Familiar | 253 | Los de niños y otros para todas las edades |
-| Adultos | 261 | Los familiares, más infidelidades, fiesta y preguntas picantes |
+| Adultos | 382 | Los familiares, más infidelidades, fiesta y preguntas picantes |
 
 Puedes activar o quitar cada tema:
 
