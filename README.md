@@ -15,33 +15,39 @@ Adivina qué respondería cada quien, miente cuando te convenga y descubre a los
 
 Es gratis, en español, y funciona en el navegador sin instalar nada ni crear una cuenta.
 
-![Cuatro pantallas del juego: portada, elección secreta del dilema, resultado del turno y una mentira descubierta](docs/capturas.png)
+![Cuatro pantallas del juego: la respuesta secreta, el turno de quien responde, un acierto y una mentira descubierta](docs/capturas.png)
 
 ## Cómo se juega
 
-Todos empiezan con 3, 4 o 5 dilemas. **Gana quien se quede sin ninguno.**
+Cada quien elige su cara entre 16. Todos empiezan con 3, 4 o 5 cartas, cada una con un dilema. No son vidas: **gana quien se quede sin ninguna.** Nadie queda eliminado.
 
-1. **Recibe tu predicción.** El celular te muestra en secreto *sí*, *no* o *depende*.
-2. **Elige.** Escoge un dilema y a la persona que creas que va a responder justo eso.
-3. **Escucha.** Esa persona responde en voz alta. Puede mentir para arruinarte el turno. Si dice *depende*, tiene que explicar de qué.
-4. **Revela.** Si acertaste, te deshaces del dilema. Si no, lo cambias por otro.
+1. **Mira tu respuesta secreta.** El celular te muestra *sí*, *no* o *depende*.
+2. **Elige.** Escoge una de tus cartas y a la persona que creas que va a responder justo eso. Pásale el celular.
+3. **Responde.** Esa persona lee el dilema en voz alta y contesta. Puede mentir para arruinarte el turno. Si dice *depende*, tiene que explicar de qué.
+4. **Revela.** Si dijo lo que buscabas, sueltas la carta. Si no, la cambias por otra.
 5. **Reta.** Si alguien huele una mentira, cada parte tiene 20 segundos para convencer al grupo y luego votan todos con el pulgar.
 
-Quien gana la votación le pasa uno de sus dilemas a quien pierde. Con un empate no pasa nada, y con un solo dilema no puedes retar ni ser retado.
+**¿Para qué mentir?** Te eligieron porque creen saber qué vas a contestar. Si aciertan, sueltan una carta y se acercan a ganarte; mentir les arruina el plan. El riesgo es que te descubran y te caiga una carta.
+
+Quien gana la votación le pasa una de sus cartas a quien pierde. Con un empate no pasa nada, y con una sola carta no puedes retar ni ser retado.
+
+La primera vez, el juego explica todo esto en siete pasos animados. Puedes volver a verlos en **Reglas**.
 
 ## Niveles y temas
 
-Son **483 dilemas**, más 3 comodines para inventar el tuyo.
+Son **3,877 dilemas**, más 3 comodines para inventar el tuyo.
 
 | Nivel | Dilemas | Qué incluye |
 |---|---:|---|
-| Niños | 101 | Dilemas sencillos, sin temas de adultos |
-| Familiar | 253 | Los de niños y otros para todas las edades |
-| Adultos | 382 | Los familiares, más infidelidades, fiesta y preguntas picantes |
+| Niños | 870 | Dilemas sencillos, sin temas de adultos |
+| Familiar | 2,143 | Los de niños y otros para todas las edades |
+| Adultos · Suave | 3,007 | Los familiares mezclados con los de adultos |
+| Adultos · Atrevido | 1,734 | Solo dilemas de adultos, de todos los temas |
+| Adultos · Sin filtro | 764 | Puro morbo y polémica; la mitad son picantes |
 
 Puedes activar o quitar cada tema:
 
-Día a día · Dinero · Amor · Trabajo · Familia y amigos · Escuela · Internet y celular · Viajes y comida · ¿Y si…? · Animales y planeta · Fiesta · Picante (solo en Adultos)
+Día a día · Vecinos y ciudad · Dinero · Amor · Familia y amigos · Secretos y mentiras · Escuela · Trabajo · Internet y celular · Tecnología y futuro · Viajes y comida · Salud y cuerpo · Deportes y juegos · Animales y planeta · ¿Y si…? · Fama y poder · Fiesta · Polémica y Picante (solo en Adultos)
 
 ## Preguntas frecuentes
 
@@ -53,6 +59,9 @@ A ningún servidor: el juego los guarda solo en tu celular.
 
 **¿Puedo tenerlo como una app?**
 Sí. En el menú de tu navegador, elige la opción para agregarlo a la pantalla de inicio. Para abrirlo necesitas internet.
+
+**¿Por qué no se oye nada?**
+Sube el volumen y revisa el ícono de la bocina en el juego. En iPhone, quita también el modo silencio.
 
 **¿Cada quien puede usar su propio celular?**
 Por ahora no. Se juega pasando uno solo.
@@ -86,7 +95,7 @@ open public/index.html   # en macOS; en otros sistemas, ábrelo con tu navegador
 
 ```text
 public/
-├── index.html             el juego completo: mazo, reglas, dibujos y pantallas
+├── index.html             el juego completo: mazo, reglas, dibujos, sonidos y pantallas
 ├── tarjeta.png            imagen al compartir el enlace
 ├── favicon.svg, *.png     íconos
 ├── manifest.webmanifest   datos para la pantalla de inicio
@@ -95,7 +104,7 @@ docs/                      imágenes de este README
 netlify.toml               indica que se publica la carpeta public/
 ```
 
-**Probar.** Abre `public/index.html#test`. El juego simula hasta 2,000 partidas al azar y revisa que no se pierdan ni se dupliquen cartas, que toda partida termine y que el mazo sea válido. Si todo va bien, el título de la pestaña empieza con `ok:`. Si algo falla, el error sale en la consola.
+**Probar.** Abre `public/index.html#test`. El juego simula hasta 300 partidas al azar y revisa que no se pierdan ni se dupliquen cartas, que toda partida termine y que el mazo sea válido. Si todo va bien, el título de la pestaña empieza con `ok:`. Si algo falla, el error sale en la consola.
 
 **Publicar.** El sitio está en Netlify y **no** se actualiza al hacer push:
 
